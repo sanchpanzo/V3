@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant Ledger | Sales Analytics Platform</title>
+  <meta name="description" content="Verdant Ledger is a university sales analytics platform that turns CSV sales data into KPIs, charts, tables, and written insights in the browser.">
+  <meta property="og:title" content="Verdant Ledger | Sales Analytics Platform">
+  <meta property="og:description" content="Upload sales CSV data, explore KPIs and charts, and read data-backed findings in a calm, business-credible analytics platform.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <meta property="og:url" content="index.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Verdant Ledger home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#14532D"/><path d="M18 44 L18 20 L23 20 L23 39 L31 39 L31 24 L36 24 L36 39 L46 39 L46 44 Z" fill="#FFFFFF"/><rect x="40" y="20" width="6" height="14" fill="#C49A5A"/></svg>
+        <span>Verdant Ledger</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+          <li><a href="insights.html">Report</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Sales Analytics Platform</p>
+          <h1>Sales data, examined with care.</h1>
+          <p class="lead">Verdant Ledger is a browser-based analytics tool for university sales analysis. Upload a CSV file to calculate key performance indicators, explore charts, filter records, and generate written findings from the data you provide.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="analytics.html">Open analytics tool</a>
+            <a class="btn btn-secondary" href="insights.html">Read the report</a>
+          </div>
+          <p class="hero-note">All CSV processing runs locally in your browser. The figures below come from the bundled synthetic demo dataset (1,500 orders, January to December 2025) and are labeled as demo data.</p>
+        </div>
+        <aside class="hero-aside" aria-labelledby="demo-snapshot">
+          <h2 id="demo-snapshot">Demo dataset snapshot</h2>
+          <ul class="stat-list">
+            <li><span class="label">Total revenue</span><span class="value mono-num">$186,013</span></li>
+            <li><span class="label">Total profit</span><span class="value mono-num">$91,400</span></li>
+            <li><span class="label">Profit margin</span><span class="value mono-num">49.1<small>%</small></span></li>
+            <li><span class="label">Orders</span><span class="value mono-num">1,500</span></li>
+            <li><span class="label">Average order value</span><span class="value mono-num">$124.01</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">What the platform does</p>
+          <h2>From raw CSV records to business indicators</h2>
+          <p>The project combines a presentation website with a working analytics workflow. It is designed for a sales dataset, but the tool accepts any reasonably formatted CSV with mapped columns.</p>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><div><h3>Analytics workflow</h3><p>Structured steps, visible to the user.</p></div></div>
+            <div class="panel-body">
+              <ol>
+                <li><strong>Upload or load demo data.</strong> Parse CSV with delimiter detection, including UTF-8 with BOM.</li>
+                <li><strong>Map columns.</strong> Auto-detect fields such as date, product, revenue, and cost, then confirm before analysis.</li>
+                <li><strong>Review cleaning.</strong> See trimmed text, parsed dates, computed revenue, duplicates removed, and missing values.</li>
+                <li><strong>Analyze results.</strong> Explore KPIs, Chart.js visualizations, filters, a sortable table, and automatic findings.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h3>Included in the site</h3><p>Six pages, one consistent design system.</p></div></div>
+            <div class="panel-body">
+              <table class="info-table" aria-label="Site pages overview">
+                <tr><th scope="row"><a href="analytics.html">Analytics</a></th><td>CSV upload, column mapping, KPIs, charts, table, and data agent.</td></tr>
+                <tr><th scope="row"><a href="insights.html">Report</a></th><td>Written analysis of the synthetic demo dataset with method and conclusions.</td></tr>
+                <tr><th scope="row"><a href="gallery.html">Gallery</a></th><td>Six AI-generated illustration placeholders with tool and prompt documentation.</td></tr>
+                <tr><th scope="row"><a href="media.html">Media</a></th><td>Animated explainer with captions and a user-controlled background music player.</td></tr>
+                <tr><th scope="row"><a href="about.html">About</a></th><td>Authors, goals, technology stack, AI tools, and a contact form.</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Demo data context</p>
+          <h2>A realistic synthetic retail dataset</h2>
+          <p>The bundled demo file is clearly labeled as synthetic. It supports the project presentation without presenting invented business data as real.</p>
+        </div>
+        <div class="kpi-grid" aria-label="Demo dataset key figures">
+          <div class="kpi-card"><div class="kpi-label">Period</div><div class="kpi-value">12 months</div><p class="kpi-note">January 1, 2025 to December 31, 2025.</p></div>
+          <div class="kpi-card"><div class="kpi-label">Rows</div><div class="kpi-value">1,500</div><p class="kpi-note">Each row represents one synthetic sales order.</p></div>
+          <div class="kpi-card"><div class="kpi-label">Categories</div><div class="kpi-value">4</div><p class="kpi-note">Electronics, Home, Office, and Fitness.</p></div>
+          <div class="kpi-card"><div class="kpi-label">Regions</div><div class="kpi-value">4</div><p class="kpi-note">North, South, East, and West sales regions.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Author: Yrysbek Sanzhar [and second author] · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p class="footer-meta">Verdant Ledger sales analytics platform. Synthetic demo data is used for educational presentation unless another CSV is uploaded by the user.</p>
+    </div>
+  </footer>
+
+  <button class="chat-fab" id="chat-fab" type="button" aria-label="Open site assistant" aria-expanded="false" aria-controls="chat-widget">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+  <section class="chat-widget" id="chat-widget" aria-hidden="true" aria-label="Site assistant">
+    <div class="chat-widget-header">
+      <div><h2>Site assistant</h2><p>Local mode, no data sent externally</p></div>
+      <button class="chat-close" id="chat-close" type="button" aria-label="Close assistant"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite">
+      <div class="chat-msg bot"><div>I can explain the project, method, and how to use the analytics tool. If you load data on the Analytics page, I can also answer data questions from it.</div><div class="meta">Local mode by default, no data sent externally</div></div>
+    </div>
+    <div class="chat-suggestions" id="chat-suggestions">
+      <button type="button" class="chip" data-question="How does the analytics tool work?">How it works</button>
+      <button type="button" class="chip" data-question="Is my CSV uploaded to a server?">Privacy</button>
+      <button type="button" class="chip" data-question="What is in the demo dataset?">Demo data</button>
+    </div>
+    <form class="chat-compose" id="chat-form">
+      <label class="sr-only" for="chat-input">Ask a question</label>
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Ask about the project or data...">
+      <button class="btn btn-primary btn-sm" type="submit">Send</button>
+    </form>
+  </section>
+
+  <script type="module">
+    import { initShared } from "./js/main.js";
+    initShared();
+  </script>
+</body>
+</html>

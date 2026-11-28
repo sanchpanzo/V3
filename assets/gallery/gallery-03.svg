@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder illustration of product assortment">
+  <rect width="800" height="600" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="800" height="600" fill="#F6F8F6"/>
+  <text x="72" y="88" font-family="Georgia, serif" font-size="34" fill="#12201A">Product Assortment</text>
+  <g transform="translate(90,140)">
+    <rect width="140" height="140" fill="#FFFFFF" stroke="#D7E0DA"/><rect x="45" y="35" width="50" height="70" rx="4" fill="#14532D"/><text x="70" y="170" text-anchor="middle" font-family="Arial" font-size="13" fill="#4A5C52">Electronics</text>
+  </g>
+  <g transform="translate(250,140)">
+    <rect width="140" height="140" fill="#FFFFFF" stroke="#D7E0DA"/><circle cx="70" cy="70" r="34" fill="#1E6B3A"/><text x="70" y="170" text-anchor="middle" font-family="Arial" font-size="13" fill="#4A5C52">Home</text>
+  </g>
+  <g transform="translate(410,140)">
+    <rect width="140" height="140" fill="#FFFFFF" stroke="#D7E0DA"/><rect x="35" y="45" width="70" height="50" fill="#5A9A72"/><text x="70" y="170" text-anchor="middle" font-family="Arial" font-size="13" fill="#4A5C52">Office</text>
+  </g>
+  <g transform="translate(570,140)">
+    <rect width="140" height="140" fill="#FFFFFF" stroke="#D7E0DA"/><path d="M70 35 L100 105 L40 105 Z" fill="#C49A5A"/><text x="70" y="170" text-anchor="middle" font-family="Arial" font-size="13" fill="#4A5C52">Fitness</text>
+  </g>
+  <rect x="90" y="360" width="620" height="150" fill="#FFFFFF" stroke="#D7E0DA"/>
+  <text x="120" y="400" font-family="Arial" font-size="16" fill="#4A5C52">Category mix used in the synthetic demo dataset</text>
+  <rect x="120" y="430" width="260" height="18" fill="#14532D"/><rect x="380" y="430" width="140" height="18" fill="#1E6B3A"/><rect x="520" y="430" width="90" height="18" fill="#5A9A72"/><rect x="610" y="430" width="70" height="18" fill="#C49A5A"/>
+  <text x="400" y="565" font-family="Arial, sans-serif" font-size="14" fill="#53645A">Placeholder SVG - replace with generated illustration</text>
+</svg>

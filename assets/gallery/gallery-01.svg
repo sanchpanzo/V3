@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder illustration of a sales dashboard overview">
+  <rect width="800" height="600" fill="#F6F8F6"/>
+  <rect x="40" y="40" width="720" height="520" fill="#FFFFFF" stroke="#D7E0DA"/>
+  <rect x="40" y="40" width="720" height="44" fill="#14532D"/>
+  <text x="64" y="68" font-family="Arial, sans-serif" font-size="18" fill="#FFFFFF">Synthetic Demo Dashboard</text>
+  <rect x="72" y="116" width="190" height="90" fill="#F6F8F6" stroke="#D7E0DA"/>
+  <rect x="286" y="116" width="190" height="90" fill="#F6F8F6" stroke="#D7E0DA"/>
+  <rect x="500" y="116" width="228" height="90" fill="#F6F8F6" stroke="#D7E0DA"/>
+  <text x="88" y="148" font-family="Arial" font-size="13" fill="#53645A">REVENUE</text>
+  <text x="88" y="182" font-family="Georgia, serif" font-size="30" fill="#14532D">$186K</text>
+  <text x="302" y="148" font-family="Arial" font-size="13" fill="#53645A">PROFIT</text>
+  <text x="302" y="182" font-family="Georgia, serif" font-size="30" fill="#14532D">$91K</text>
+  <text x="516" y="148" font-family="Arial" font-size="13" fill="#53645A">ORDERS</text>
+  <text x="516" y="182" font-family="Georgia, serif" font-size="30" fill="#14532D">1,500</text>
+  <rect x="72" y="236" width="420" height="290" fill="#FFFFFF" stroke="#D7E0DA"/>
+  <polyline points="100,470 150,430 210,445 270,390 330,360 390,320 450,340" fill="none" stroke="#14532D" stroke-width="4"/>
+  <polyline points="100,455 150,440 210,435 270,410 330,395 390,370 450,365" fill="none" stroke="#C49A5A" stroke-width="3" stroke-dasharray="8 6"/>
+  <rect x="516" y="236" width="212" height="290" fill="#FFFFFF" stroke="#D7E0DA"/>
+  <rect x="540" y="430" width="28" height="66" fill="#14532D"/><rect x="580" y="390" width="28" height="106" fill="#1E6B3A"/><rect x="620" y="410" width="28" height="86" fill="#5A9A72"/><rect x="660" y="360" width="28" height="136" fill="#14532D"/>
+  <text x="400" y="570" font-family="Arial, sans-serif" font-size="14" fill="#53645A">Placeholder SVG - replace with generated illustration</text>
+</svg>

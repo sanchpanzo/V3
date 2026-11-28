@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder illustration of customer and order flow">
+  <rect width="800" height="600" fill="#F6F8F6"/>
+  <rect x="52" y="52" width="696" height="496" fill="#FFFFFF" stroke="#D7E0DA"/>
+  <text x="84" y="100" font-family="Georgia, serif" font-size="34" fill="#12201A">Customer and Order Flow</text>
+  <rect x="90" y="170" width="150" height="70" fill="#14532D"/><text x="165" y="212" text-anchor="middle" font-family="Arial" font-size="16" fill="#FFFFFF">Customers</text>
+  <rect x="325" y="170" width="150" height="70" fill="#1E6B3A"/><text x="400" y="212" text-anchor="middle" font-family="Arial" font-size="16" fill="#FFFFFF">Orders</text>
+  <rect x="560" y="170" width="150" height="70" fill="#5A9A72"/><text x="635" y="212" text-anchor="middle" font-family="Arial" font-size="16" fill="#FFFFFF">Revenue</text>
+  <path d="M240 205 L325 205" stroke="#C49A5A" stroke-width="4" marker-end="url(#arr)"/>
+  <path d="M475 205 L560 205" stroke="#C49A5A" stroke-width="4" marker-end="url(#arr)"/>
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#C49A5A"/></marker></defs>
+  <rect x="90" y="300" width="620" height="170" fill="#F6F8F6" stroke="#D7E0DA"/>
+  <text x="120" y="345" font-family="Arial" font-size="15" fill="#4A5C52">Synthetic demo: 344 customers · 1,500 orders · 12 months</text>
+  <text x="120" y="380" font-family="Arial" font-size="15" fill="#4A5C52">Channels: Online, Retail, Partner</text>
+  <text x="120" y="415" font-family="Arial" font-size="15" fill="#4A5C52">Regions: North, South, East, West</text>
+  <text x="400" y="565" font-family="Arial, sans-serif" font-size="14" fill="#53645A">Placeholder SVG - replace with generated illustration</text>
+</svg>

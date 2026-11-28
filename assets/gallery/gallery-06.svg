@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder illustration of data quality and cleaning">
+  <rect width="800" height="600" fill="#F6F8F6"/>
+  <rect x="52" y="52" width="696" height="496" fill="#FFFFFF" stroke="#D7E0DA"/>
+  <text x="84" y="100" font-family="Georgia, serif" font-size="34" fill="#12201A">Data Quality and Cleaning</text>
+  <rect x="84" y="150" width="290" height="310" fill="#FBFCFB" stroke="#D7E0DA"/>
+  <text x="104" y="184" font-family="Arial" font-size="14" fill="#53645A">RAW CSV</text>
+  <text x="104" y="225" font-family="ui-monospace, monospace" font-size="13" fill="#4A5C52">date, product , revenue</text>
+  <text x="104" y="250" font-family="ui-monospace, monospace" font-size="13" fill="#4A5C52">2025-01-03, Mouse, 24,99</text>
+  <text x="104" y="275" font-family="ui-monospace, monospace" font-size="13" fill="#4A5C52">2025-01-03, Mouse, 24,99</text>
+  <text x="104" y="300" font-family="ui-monospace, monospace" font-size="13" fill="#4A5C52"> , Keyboard, 89.99</text>
+  <rect x="426" y="150" width="290" height="310" fill="#F0F6F2" stroke="#B7C7BD"/>
+  <text x="446" y="184" font-family="Arial" font-size="14" fill="#14532D">CLEANED DATA</text>
+  <text x="446" y="225" font-family="ui-monospace, monospace" font-size="13" fill="#12201A">date, product, revenue</text>
+  <text x="446" y="250" font-family="ui-monospace, monospace" font-size="13" fill="#12201A">2025-01-03, Mouse, 24.99</text>
+  <text x="446" y="275" font-family="ui-monospace, monospace" font-size="13" fill="#53645A">duplicate removed</text>
+  <text x="446" y="300" font-family="ui-monospace, monospace" font-size="13" fill="#53645A">missing date reported</text>
+  <path d="M384 305 L416 305" stroke="#C49A5A" stroke-width="4"/>
+  <path d="M408 297 L416 305 L408 313" fill="none" stroke="#C49A5A" stroke-width="4"/>
+  <text x="400" y="565" font-family="Arial, sans-serif" font-size="14" fill="#53645A">Placeholder SVG - replace with generated illustration</text>
+</svg>

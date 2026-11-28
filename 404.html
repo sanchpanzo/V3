@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | Verdant Ledger</title>
+  <meta name="description" content="The requested page could not be found on the Verdant Ledger sales analytics platform.">
+  <meta property="og:title" content="Page Not Found | Verdant Ledger">
+  <meta property="og:description" content="The requested page could not be found. Return to the Verdant Ledger home page.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Verdant Ledger home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#14532D"/><path d="M18 44 L18 20 L23 20 L23 39 L31 39 L31 24 L36 24 L36 39 L46 39 L46 44 Z" fill="#FFFFFF"/><rect x="40" y="20" width="6" height="14" fill="#C49A5A"/></svg>
+        <span>Verdant Ledger</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+          <li><a href="insights.html">Report</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="not-found">
+      <div class="container">
+        <p class="not-found-code" aria-hidden="true">404</p>
+        <p class="eyebrow">Page not found</p>
+        <h1>This page is not in the dataset</h1>
+        <p class="lead">The address you requested does not exist or may have moved. Use the navigation below to return to a working page.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="index.html">Go to home</a>
+          <a class="btn btn-secondary" href="analytics.html">Open analytics tool</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Author: Yrysbek Sanzhar [and second author] · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+    </div>
+  </footer>
+
+  <button class="chat-fab" id="chat-fab" type="button" aria-label="Open site assistant" aria-expanded="false" aria-controls="chat-widget">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+  <section class="chat-widget" id="chat-widget" aria-hidden="true" aria-label="Site assistant">
+    <div class="chat-widget-header">
+      <div><h2>Site assistant</h2><p>Local mode by default, no data sent externally</p></div>
+      <button class="chat-close" id="chat-close" type="button" aria-label="Close assistant"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite">
+      <div class="chat-msg bot"><div>I can explain the project, method, and how to use the analytics tool. If you load data on the Analytics page, I can also answer data questions from it.</div><div class="meta">Local mode by default, no data sent externally</div></div>
+    </div>
+    <div class="chat-suggestions" id="chat-suggestions">
+      <button type="button" class="chip" data-question="How does the analytics tool work?">How it works</button>
+      <button type="button" class="chip" data-question="What is in the demo dataset?">Demo data</button>
+      <button type="button" class="chip" data-question="Is my CSV uploaded to a server?">Privacy</button>
+    </div>
+    <form class="chat-compose" id="chat-form">
+      <label class="sr-only" for="chat-input">Ask a question</label>
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Ask about the project or data...">
+      <button class="btn btn-primary btn-sm" type="submit">Send</button>
+    </form>
+  </section>
+
+  <script type="module">
+    import { initShared } from "./js/main.js";
+    initShared();
+  </script>
+</body>
+</html>

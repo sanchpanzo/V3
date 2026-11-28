@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder illustration of regional sales map concept">
+  <rect width="800" height="600" fill="#F6F8F6"/>
+  <rect x="48" y="48" width="704" height="504" fill="#FFFFFF" stroke="#D7E0DA"/>
+  <text x="72" y="92" font-family="Georgia, serif" font-size="34" fill="#12201A">Regional Performance</text>
+  <path d="M120 180 L340 160 L360 320 L200 360 L110 290 Z" fill="#DCE8E0" stroke="#14532D"/>
+  <path d="M350 150 L560 140 L590 300 L370 330 Z" fill="#8CB79D" stroke="#14532D"/>
+  <path d="M210 370 L370 340 L430 500 L240 520 Z" fill="#5A9A72" stroke="#14532D"/>
+  <path d="M380 340 L600 310 L660 480 L440 510 Z" fill="#14532D" stroke="#0F3D21"/>
+  <circle cx="250" cy="260" r="8" fill="#C49A5A"/><circle cx="460" cy="230" r="8" fill="#C49A5A"/><circle cx="320" cy="430" r="8" fill="#C49A5A"/><circle cx="520" cy="410" r="8" fill="#F6F8F6" stroke="#C49A5A" stroke-width="3"/>
+  <text x="220" y="270" font-family="Arial" font-size="14" fill="#12201A">North</text>
+  <text x="430" y="240" font-family="Arial" font-size="14" fill="#12201A">East</text>
+  <text x="290" y="440" font-family="Arial" font-size="14" fill="#12201A">South</text>
+  <text x="500" y="420" font-family="Arial" font-size="14" fill="#FFFFFF">West</text>
+  <text x="400" y="565" font-family="Arial, sans-serif" font-size="14" fill="#53645A">Placeholder SVG - replace with generated illustration</text>
+</svg>

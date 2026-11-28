@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About and Contact | Verdant Ledger</title>
+  <meta name="description" content="About the Verdant Ledger sales analytics project, its goals, technology stack, AI tools used, and a contact form with confirmation state.">
+  <meta property="og:title" content="About and Contact | Verdant Ledger">
+  <meta property="og:description" content="Project authors, goals, technology stack, AI tools, and contact form for the Verdant Ledger sales analytics platform.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Verdant Ledger home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#14532D"/><path d="M18 44 L18 20 L23 20 L23 39 L31 39 L31 24 L36 24 L36 39 L46 39 L46 44 Z" fill="#FFFFFF"/><rect x="40" y="20" width="6" height="14" fill="#C49A5A"/></svg>
+        <span>Verdant Ledger</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+          <li><a href="insights.html">Report</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">About</p>
+        <h1>Project, team, and technology</h1>
+        <p>Verdant Ledger is a university project for the discipline Information and Communication Technologies (ICT). It presents sales analysis through a static website and a working browser-based analytics tool.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-grid">
+        <div>
+          <div class="panel mb-3">
+            <div class="panel-header"><div><h2>Project details</h2><p>Educational context and goals.</p></div></div>
+            <div class="panel-body">
+              <table class="info-table">
+                <tr><th scope="row">Author</th><td>Yrysbek Sanzhar [and second author]</td></tr>
+                <tr><th scope="row">Discipline</th><td>Information and Communication Technologies (ICT)</td></tr>
+                <tr><th scope="row">University</th><td>Narxoz University, School of Digital Technologies</td></tr>
+                <tr><th scope="row">Educational program</th><td>Digital Engineering</td></tr>
+                <tr><th scope="row">Year</th><td>2026</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel mb-3">
+            <div class="panel-header"><div><h2>Project goals</h2><p>What the platform demonstrates.</p></div></div>
+            <div class="panel-body">
+              <ul>
+                <li>Present a clear, business-credible sales analytics interface.</li>
+                <li>Allow users to upload CSV data and receive calculated KPIs, charts, and insights.</li>
+                <li>Make data processing transparent through column mapping and a cleaning report.</li>
+                <li>Support decision-making with named methods: month-over-month growth, Pareto 80/20 analysis, and z-score anomaly detection.</li>
+                <li>Keep user data local by processing CSV files in the browser.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><div><h2>Technology stack</h2><p>Tools and libraries used.</p></div></div>
+            <div class="panel-body">
+              <table class="info-table">
+                <tr><th scope="row">Front end</th><td>HTML5, CSS3, vanilla JavaScript (ES modules)</td></tr>
+                <tr><th scope="row">Charts</th><td>Chart.js 4.4.7 (CDN, pinned)</td></tr>
+                <tr><th scope="row">CSV parsing</th><td>PapaParse 5.4.1 (CDN, pinned)</td></tr>
+                <tr><th scope="row">Fonts</th><td>Source Serif 4 and IBM Plex Sans (Google Fonts)</td></tr>
+                <tr><th scope="row">Deployment</th><td>Static hosting compatible; no build step required</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel mb-3">
+            <div class="panel-header"><div><h2>AI tools used</h2><p>Documented use of AI in the project.</p></div></div>
+            <div class="panel-body">
+              <table class="info-table">
+                <tr><th scope="row">OpenCode / coding assistant</th><td>Used to draft project structure, code, and documentation. All outputs were reviewed and adapted for the assignment requirements.</td></tr>
+                <tr><th scope="row">DALL·E 3 (planned)</th><td>Planned for gallery illustrations: dashboard overview and growth trend. SVG placeholders are included with prompts.</td></tr>
+                <tr><th scope="row">Adobe Firefly (planned)</th><td>Planned for gallery illustrations: regional performance and customer/order flow. SVG placeholders are included with prompts.</td></tr>
+                <tr><th scope="row">Midjourney (planned)</th><td>Planned for gallery illustrations: product assortment and data quality. SVG placeholders are included with prompts.</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><div><h2>Contact form</h2><p>Send a message about the project.</p></div></div>
+            <div class="panel-body">
+              <form id="contact-form" novalidate>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="name">Full name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required>
+                  </div>
+                  <div class="field">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="subject">Subject</label>
+                  <input id="subject" name="subject" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" required></textarea>
+                  <p class="field-hint">This demo form confirms receipt on the page. It does not send data to a server.</p>
+                </div>
+                <button class="btn btn-primary" type="submit">Send message</button>
+                <div class="form-confirmation" id="contact-confirmation" role="status" aria-live="polite" tabindex="-1">
+                  <p><strong>Message received.</strong> Thank you for your message. This is a demo confirmation for the university project; no data was transmitted to a server.</p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Author: Yrysbek Sanzhar [and second author] · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p class="footer-meta">Verdant Ledger is an educational sales analytics project.</p>
+    </div>
+  </footer>
+
+  <button class="chat-fab" id="chat-fab" type="button" aria-label="Open site assistant" aria-expanded="false" aria-controls="chat-widget">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+  <section class="chat-widget" id="chat-widget" aria-hidden="true" aria-label="Site assistant">
+    <div class="chat-widget-header">
+      <div><h2>Site assistant</h2><p>Local mode, no data sent externally</p></div>
+      <button class="chat-close" id="chat-close" type="button" aria-label="Close assistant"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite">
+      <div class="chat-msg bot"><div>I can explain the project, method, and how to use the analytics tool. If you load data on the Analytics page, I can also answer data questions from it.</div><div class="meta">Local mode by default, no data sent externally</div></div>
+    </div>
+    <div class="chat-suggestions" id="chat-suggestions">
+      <button type="button" class="chip" data-question="Who created this project?">Project author</button>
+      <button type="button" class="chip" data-question="How does the analytics tool work?">How it works</button>
+      <button type="button" class="chip" data-question="Is my CSV uploaded to a server?">Privacy</button>
+    </div>
+    <form class="chat-compose" id="chat-form">
+      <label class="sr-only" for="chat-input">Ask a question</label>
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Ask about the project or data...">
+      <button class="btn btn-primary btn-sm" type="submit">Send</button>
+    </form>
+  </section>
+
+  <script type="module">
+    import { initShared } from "./js/main.js";
+    initShared();
+    const form = document.getElementById('contact-form');
+    const confirmation = document.getElementById('contact-confirmation');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      confirmation.classList.add('visible');
+      confirmation.focus();
+      form.reset();
+    });
+  </script>
+</body>
+</html>
