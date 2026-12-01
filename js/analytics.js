@@ -3,7 +3,8 @@ import { initShared } from "./main.js";
 import { parseCSVFile, autoMapColumns, cleanAndNormalize, validateMapping, getFieldDefs, computeKPIs, applyFilters, getFilterOptions, generateInsights, formatCurrency, formatCurrencyPrecise, formatPercent, formatNumber, esc } from "./data.js";
 import { renderRevenueTrend, renderCategoryRevenue, renderTopProductsPareto, renderRegionRevenue, renderChannelSales, renderMarginByCategory, renderHeatmap, destroyAllCharts } from "./charts.js";
 import { createDataTable } from "./table.js";
-import { createAgent } from "./agent.js";
+import { createAgent, buildSalesSummary, chartCatalog } from "./agent.js";
+import { CHAT_LIMITS, CHAT_CHART_IDS } from "./chat-constants.js";
 import { clearDataset, loadDataset, saveDataset, updateFilters, STORAGE_ERROR_MESSAGE } from "./storage.js";
 
 const FILTER_IDS = ["filter-from", "filter-to", "filter-category", "filter-region"];
@@ -36,6 +37,7 @@ async function init() {
   setupFilters();
   setupAgent();
   setupSavedDataButton();
+  setupResponsiveCharts();
   // Restoring uses the same analyzed pipeline as a fresh upload.
   await restoreSavedDataset();
 }
@@ -332,54 +334,140 @@ function setupAgent() {
   const form = el("agent-form");
   const input = el("agent-input");
   const suggestions = el("agent-suggestions");
-  const agent = createAgent({
-    getRows: () => state.filteredRows.length ? state.filteredRows : state.cleanedRows,
-    getDatasetLabel: () => state.fileName ? `${state.fileName}${state.fileName.includes("demo_sales.csv") ? " (synthetic demo data)" : ""}` : "No dataset loaded"
-  });
+  const rowsFn = () => state.filteredRows.length ? state.filteredRows : state.cleanedRows;
+  const labelFn = () => state.fileName ? `${state.fileName}${state.fileName.includes("demo_sales.csv") ? " (synthetic demo data)" : ""}` : "No dataset loaded";
+  const agent = createAgent({ getRows: rowsFn, getDatasetLabel: labelFn });
+  const history = [];
+  let lastQuestion = "";
+  let busy = false;
 
-  const add = (role, html, meta = "") => {
+  input.maxLength = CHAT_LIMITS.MAX_INPUT_CHARS;
+  let counter = form.querySelector(".chat-counter");
+  if (!counter) { counter = document.createElement("div"); counter.className = "chat-counter"; counter.setAttribute("aria-live", "polite"); form.appendChild(counter); }
+  const updateCounter = () => { counter.textContent = `${String(input.value || "").length}/${CHAT_LIMITS.MAX_INPUT_CHARS}`; };
+  input.addEventListener("input", updateCounter);
+  updateCounter();
+
+  const add = (role, text, meta = "") => {
     const div = document.createElement("div");
     div.className = `chat-msg ${role}`;
-    div.innerHTML = `<div>${html}</div>${meta ? `<div class="meta">${esc(meta)}</div>` : ""}`;
+    const body = document.createElement("div");
+    body.className = "chat-msg-body";
+    body.textContent = String(text ?? "");
+    div.appendChild(body);
+    if (meta) { const m = document.createElement("div"); m.className = "meta"; m.textContent = String(meta); div.appendChild(m); }
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
     return div;
   };
+  const setMsg = (node, text, meta = "") => {
+    const body = node.querySelector(".chat-msg-body") || node.querySelector("div");
+    if (body) body.textContent = String(text ?? "");
+    let m = node.querySelector(".meta");
+    if (meta) { if (!m) { m = document.createElement("div"); m.className = "meta"; node.appendChild(m); } m.textContent = String(meta); }
+    else if (m) m.remove();
+  };
 
-  add("bot", "Ask about the loaded dataset. I compute answers from the data in your browser and will say when something is unavailable.", CONFIG.llmEndpoint ? "LLM mode configured through proxy" : "Local mode, no data sent externally");
+  add("bot", "I analyze sales data from this site. Ask about revenue, products, trends, or charts.", "Sales analyst mode");
 
-  async function handle(q) {
-    add("user", esc(q));
-    const pending = add("bot", "Checking the loaded data...", "Local intent engine");
-    const res = await agent.ask(q, { config: CONFIG });
-    pending.innerHTML = `<div>${res.text || ""}${res.html || ""}</div><div class="meta">${esc(res.meta || (CONFIG.llmEndpoint ? "LLM mode configured" : "Local mode, no data sent externally"))}</div>`;
-    if (res.chart && window.Chart) {
-      const wrap = document.createElement("div");
-      wrap.className = "agent-chart";
-      const canvas = document.createElement("canvas");
-      wrap.appendChild(canvas);
-      pending.querySelector("div")?.appendChild(wrap);
-      new window.Chart(canvas, {
-        type: res.chart.type || "bar",
-        data: { labels: res.chart.labels, datasets: [{ label: res.chart.label || "Value", data: res.chart.values, backgroundColor: "#1E6B3A", borderRadius: 3 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: "#4A5C52" } }, y: { ticks: { color: "#4A5C52" } } } }
-      });
-    }
-    log.scrollTop = log.scrollHeight;
+  async function handle(raw) {
+    if (busy) return;
+    const q = String(raw ?? "").replace(/\s+/g, " ").trim().slice(0, CHAT_LIMITS.MAX_INPUT_CHARS);
+    if (!q) { add("bot", "Please enter a sales question.", "Sales analyst mode"); return; }
+    if (q.toLowerCase() === lastQuestion) { add("bot", "Repeated request. Please ask a different question.", "Sales analyst mode"); return; }
+    lastQuestion = q.toLowerCase();
+    input.value = "";
+    updateCounter();
+    add("user", q);
+    busy = true;
+    const pending = add("bot", "Analyzing sales data...", "Sales analyst mode");
+    try {
+      const res = await askSalesBot(q, rowsFn(), labelFn(), history, agent);
+      setMsg(pending, res.text, "Sales analyst mode");
+      renderAgentChart(res.chart_id, pending);
+      history.push({ role: "user", content: q }, { role: "assistant", content: res.text });
+      if (history.length > CHAT_LIMITS.MAX_HISTORY_MESSAGES) history.splice(0, history.length - CHAT_LIMITS.MAX_HISTORY_MESSAGES);
+    } catch {
+      setMsg(pending, "The chat service is temporarily unavailable. Please try again.", "Sales analyst mode");
+    } finally { busy = false; log.scrollTop = log.scrollHeight; }
   }
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const q = input.value.trim();
-    if (!q) return;
-    input.value = "";
-    await handle(q);
-  });
+  form.addEventListener("submit", async (e) => { e.preventDefault(); await handle(input.value); });
   suggestions.addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-question]");
     if (!btn) return;
-    await handle(btn.getAttribute("data-question"));
+    await handle(btn.getAttribute("data-question") || "");
   });
+}
+
+async function askSalesBot(question, rows, label, history, agent) {
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        question,
+        history: history.slice(-CHAT_LIMITS.MAX_HISTORY_MESSAGES),
+        salesData: buildSalesSummary(rows, label),
+        charts: chartCatalog(),
+      }),
+    });
+    if (res.status === 503) return await agent.ask(question);
+    if (res.status === 429) return { text: "Too many requests. Please wait a minute and try again.", chart_id: null };
+    if (!res.ok) {
+      let data = null; try { data = await res.json(); } catch {}
+      return { text: String(data?.error || "The chat service is temporarily unavailable. Please try again.").slice(0, 300), chart_id: null };
+    }
+    const data = await res.json();
+    return {
+      text: String(data?.text || "The data is not available.").slice(0, 2000),
+      chart_id: CHAT_CHART_IDS.includes(data?.chart_id) ? data.chart_id : null,
+    };
+  } catch {
+    return await agent.ask(question);
+  }
+}
+
+function renderAgentChart(chartId, msgEl) {
+  if (!chartId || !CHAT_CHART_IDS.includes(chartId)) return;
+  const body = msgEl.querySelector(".chat-msg-body") || msgEl.querySelector("div");
+  if (!body) return;
+  if (chartId === "chart-heatmap") {
+    const src = document.getElementById("chart-heatmap");
+    const table = src?.querySelector("table");
+    if (!table) return;
+    const wrap = document.createElement("div");
+    wrap.className = "chat-chart";
+    wrap.appendChild(table.cloneNode(true));
+    body.appendChild(wrap);
+    return;
+  }
+  const src = window.Chart?.getChart(chartId);
+  if (!src) return;
+  const wrap = document.createElement("div");
+  wrap.className = "chat-chart";
+  const canvas = document.createElement("canvas");
+  wrap.appendChild(canvas);
+  body.appendChild(wrap);
+  try {
+    const narrow = window.matchMedia("(max-width: 480px)").matches;
+    const compact = (v) => { const n = Number(v), a = Math.abs(n), s = n < 0 ? "-" : ""; return a >= 1e6 ? s + (a / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : a >= 1e3 ? s + (a / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(v); };
+    const data = JSON.parse(JSON.stringify(src.config.data));
+    new window.Chart(canvas, {
+      type: src.config.type,
+      data,
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: { legend: { display: src.config.type === "doughnut", position: "bottom", labels: { color: "#4A5C52", boxWidth: 10, font: { size: narrow ? 10 : 11 } } } },
+        scales: src.config.type === "doughnut" ? undefined : {
+          x: { ticks: { color: "#4A5C52", font: { size: 10 }, maxTicksLimit: narrow ? 4 : 6, autoSkip: true, maxRotation: narrow ? 35 : 0, callback: function(v) { const l = this.getLabelForValue ? this.getLabelForValue(v) : v; const s = String(l); return s.length > 8 ? s.slice(0, 7) + "…" : s; } }, grid: { color: "rgba(221,229,223,0.45)" } },
+          y: { ticks: { color: "#4A5C52", font: { size: 10 }, maxTicksLimit: 5, callback: compact }, grid: { color: "#DDE5DF" } }
+        }
+      }
+    });
+  } catch { wrap.remove(); }
 }
 
 async function restoreSavedDataset() {
@@ -495,4 +583,22 @@ function setStatus(id, msg, type) {
   if (!node) return;
   node.textContent = msg;
   node.className = "status-line" + (type ? ` ${type}` : "");
+}
+
+function setupResponsiveCharts() {
+  let lastNarrow = window.matchMedia('(max-width: 480px)').matches;
+  let timer = 0;
+  const rerender = () => {
+    if (!state.cleanedRows.length) return;
+    const narrow = window.matchMedia('(max-width: 480px)').matches;
+    // Re-render when breakpoint changes or on orientation resize so charts fit.
+    renderCharts(state.filteredRows.length ? state.filteredRows : state.cleanedRows);
+    lastNarrow = narrow;
+  };
+  const onChange = () => {
+    clearTimeout(timer);
+    timer = setTimeout(rerender, 150);
+  };
+  window.addEventListener('resize', onChange);
+  window.addEventListener('orientationchange', onChange);
 }

@@ -1,19 +1,22 @@
-# OS files
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Editor folders and swap files
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Dependencies
-node_modules/
-
-# Secrets and logs
+# Environment variables / secrets
 .env
 .env.*
 !.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs / temp
 *.log
+npm-debug.log*
+
+# Dependencies / build output (if added later)
+node_modules/
+dist/
+coverage/

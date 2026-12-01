@@ -16,9 +16,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const apiKey = process.env.LLM_API_KEY;
+  const apiKey = process.env.API_KEY || process.env.LLM_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: "LLM_API_KEY is not configured." });
+    return res.status(500).json({ error: "API_KEY is not configured." });
   }
 
   const { question, context } = req.body || {};

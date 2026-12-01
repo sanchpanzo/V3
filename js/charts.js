@@ -14,8 +14,28 @@ const PALETTE = {
 };
 
 const instances = new Map();
+let resizeBound = false;
 
 function getChart() { return window.Chart; }
+function isNarrow() { return window.matchMedia("(max-width: 480px)").matches; }
+function compactTick(value) {
+  const n = Number(value);
+  const abs = Math.abs(n);
+  const sign = n < 0 ? "-" : "";
+  if (abs >= 1_000_000) return `${sign}${(abs / 1_000_000).toFixed(abs >= 10_000_000 ? 0 : 1).replace(/\.0$/, "")}M`;
+  if (abs >= 1_000) return `${sign}${(abs / 1_000).toFixed(abs >= 10_000 ? 0 : 1).replace(/\.0$/, "")}K`;
+  return `${sign}${abs.toFixed(abs >= 100 ? 0 : 1).replace(/\.0$/, "")}`;
+}
+function compactCurrencyTick(value) { return `$${compactTick(value)}`; }
+function shortLabel(label, max = 12) {
+  const s = String(label ?? "");
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+}
+function shortMonth(key) {
+  const [y, m] = String(key).split("-");
+  const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return names[(parseInt(m, 10) || 1) - 1] || key;
+}
 
 export function destroyChart(id) {
   const c = instances.get(id);
@@ -27,12 +47,14 @@ export function destroyAllCharts() {
 }
 
 function baseOptions() {
+  const narrow = isNarrow();
+  const tickFont = { family: "IBM Plex Sans, sans-serif", size: narrow ? 10 : 11 };
   return {
     responsive: true,
     maintainAspectRatio: false,
     animation: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { duration: 450 },
     plugins: {
-      legend: { labels: { color: PALETTE.text, boxWidth: 12, boxHeight: 12, usePointStyle: true, font: { family: "IBM Plex Sans, sans-serif", size: 12 } } },
+      legend: { position: "bottom", labels: { color: PALETTE.text, boxWidth: 10, boxHeight: 10, usePointStyle: true, font: { family: "IBM Plex Sans, sans-serif", size: narrow ? 10 : 12 } } },
       tooltip: {
         backgroundColor: "#12201A",
         titleColor: "#fff",
@@ -44,8 +66,8 @@ function baseOptions() {
       }
     },
     scales: {
-      x: { ticks: { color: PALETTE.text, font: { family: "IBM Plex Sans, sans-serif", size: 11 } }, grid: { color: "rgba(221,229,223,0.55)" } },
-      y: { ticks: { color: PALETTE.text, font: { family: "IBM Plex Sans, sans-serif", size: 11 } }, grid: { color: PALETTE.grid } }
+      x: { ticks: { color: PALETTE.text, font: tickFont, maxTicksLimit: narrow ? 5 : 8, autoSkip: true, maxRotation: narrow ? 35 : 0, minRotation: 0, callback: function(value) { const l = this.getLabelForValue ? this.getLabelForValue(value) : value; return shortLabel(l, narrow ? 10 : 16); } }, grid: { color: "rgba(221,229,223,0.55)" } },
+      y: { ticks: { color: PALETTE.text, font: tickFont, maxTicksLimit: narrow ? 5 : 6, callback: (v) => compactCurrencyTick(v) }, grid: { color: PALETTE.grid } }
     }
   };
 }
@@ -79,7 +101,9 @@ function fillFallback(id, headers, rows) {
 function unavailable(reason) { return { ok: false, reason }; }
 
 export function renderRevenueTrend(canvasId, rows) {
-  const monthly = aggregateByMonth(rows).filter((m) => m.key !== "Unknown");
+  let monthly = aggregateByMonth(rows).filter((m) => m.key !== "Unknown");
+  const narrow = isNarrow();
+  if (narrow && monthly.length > 6) monthly = monthly.slice(-6);
   const fallbackId = canvasId.replace("chart-", "");
   if (monthly.length < 2) { destroyChart(canvasId); fillFallback(fallbackId, ["Month", "Revenue", "3-month average"], []); return unavailable("Revenue trend requires at least two months of dated sales."); }
   const labels = monthly.map((m) => m.label);
@@ -101,7 +125,7 @@ export function renderRevenueTrend(canvasId, rows) {
       interaction: { mode: "index", intersect: false },
       scales: {
         x: withAxisTitle(baseOptions().scales.x, "Month"),
-        y: withAxisTitle({ ...baseOptions().scales.y, ticks: { ...baseOptions().scales.y.ticks, callback: (v) => formatCurrency(v) } }, "Revenue (USD)")
+        y: withAxisTitle({ ...baseOptions().scales.y, ticks: { ...baseOptions().scales.y.ticks, callback: (v) => compactCurrencyTick(v) } }, "Revenue (USD)")
       },
       plugins: { ...baseOptions().plugins, tooltip: { ...baseOptions().plugins.tooltip, callbacks: { label: (ctx) => `${ctx.dataset.label}: ${formatCurrency(ctx.parsed.y)}` } } }
     }
@@ -121,7 +145,7 @@ export function renderCategoryRevenue(canvasId, rows) {
     options: {
       ...baseOptions(),
       plugins: { ...baseOptions().plugins, legend: { display: false }, tooltip: { ...baseOptions().plugins.tooltip, callbacks: { label: (ctx) => `Revenue: ${formatCurrency(ctx.parsed.y)}` } } },
-      scales: { x: withAxisTitle(baseOptions().scales.x, "Category"), y: withAxisTitle({ ...baseOptions().scales.y, ticks: { ...baseOptions().scales.y.ticks, callback: (v) => formatCurrency(v) } }, "Revenue (USD)") }
+      scales: { x: withAxisTitle(baseOptions().scales.x, "Category"), y: withAxisTitle({ ...baseOptions().scales.y, ticks: { ...baseOptions().scales.y.ticks, callback: (v) => compactCurrencyTick(v) } }, "Revenue (USD)") }
     }
   });
   return { ok: true };
@@ -129,7 +153,8 @@ export function renderCategoryRevenue(canvasId, rows) {
 
 
 export function renderTopProductsPareto(canvasId, rows) {
-  const top = topNWithOther(rows, 10).top;
+  const topCount = isNarrow() ? 6 : 10;
+  const top = topNWithOther(rows, topCount).top;
   const fallbackId = canvasId.replace("chart-", "");
   if (!top.length || !rows.some((r) => r.product)) { destroyChart(canvasId); fillFallback(fallbackId, ["Product", "Revenue", "Cumulative share"], []); return unavailable("Top products chart requires a product column and revenue data."); }
   const allPareto = pareto(rows);
@@ -150,7 +175,7 @@ export function renderTopProductsPareto(canvasId, rows) {
       interaction: { mode: "index", intersect: false },
       scales: {
         x: withAxisTitle(baseOptions().scales.x, "Product"),
-        y: withAxisTitle({ ...baseOptions().scales.y, position: "left", ticks: { ...baseOptions().scales.y.ticks, callback: (v) => formatCurrency(v) } }, "Revenue (USD)"),
+        y: withAxisTitle({ ...baseOptions().scales.y, position: "left", ticks: { ...baseOptions().scales.y.ticks, callback: (v) => compactCurrencyTick(v) } }, "Revenue (USD)"),
         y1: withAxisTitle({ position: "right", min: 0, max: 100, grid: { drawOnChartArea: false }, ticks: { color: PALETTE.text, callback: (v) => v + "%" } }, "Cumulative share")
       },
       plugins: { ...baseOptions().plugins, tooltip: { ...baseOptions().plugins.tooltip, callbacks: { label: (ctx) => ctx.dataset.yAxisID === "y1" ? `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%` : `${ctx.dataset.label}: ${formatCurrency(ctx.parsed.y)}` } } }
@@ -172,7 +197,7 @@ export function renderRegionRevenue(canvasId, rows) {
       ...baseOptions(),
       indexAxis: "y",
       plugins: { ...baseOptions().plugins, legend: { display: false }, tooltip: { ...baseOptions().plugins.tooltip, callbacks: { label: (ctx) => `Revenue: ${formatCurrency(ctx.parsed.x)}` } } },
-      scales: { x: withAxisTitle({ ...baseOptions().scales.x, ticks: { ...baseOptions().scales.x.ticks, callback: (v) => formatCurrency(v) } }, "Revenue (USD)"), y: withAxisTitle(baseOptions().scales.y, "Region") }
+      scales: { x: withAxisTitle({ ...baseOptions().scales.x, ticks: { ...baseOptions().scales.x.ticks, callback: (v) => compactCurrencyTick(v) } }, "Revenue (USD)"), y: withAxisTitle(baseOptions().scales.y, "Region") }
     }
   });
   return { ok: true };
@@ -236,18 +261,20 @@ export function renderHeatmap(containerId, rows) {
     matrix.set(key, val);
     if (val > max) max = val;
   }
-  const cols = months.slice(-12);
-  let html = '<div class="table-wrap"><table class="data-table heatmap-table"><thead><tr><th>Category</th>';
-  for (const m of cols) html += `<th>${monthLabel(m)}</th>`;
+  const narrow = isNarrow();
+  const cols = months.slice(narrow ? -6 : -12);
+  let html = `<div class="table-wrap heatmap-wrap"><table class="data-table heatmap-table${narrow ? " compact" : ""}"><thead><tr><th>Category</th>`;
+  for (const m of cols) html += `<th>${esc(narrow ? shortMonth(m) : monthLabel(m))}</th>`;
   html += '</tr></thead><tbody>';
   for (const cat of categories) {
-    html += `<tr><th scope="row">${esc(cat)}</th>`;
+    html += `<tr><th scope="row">${esc(narrow ? shortLabel(cat, 8) : cat)}</th>`;
     for (const m of cols) {
       const v = matrix.get(m + "||" + cat) || 0;
       const ratio = max ? v / max : 0;
       const bg = heatColor(ratio);
       const fg = ratio > 0.55 ? "#fff" : "#12201A";
-      html += `<td class="num" style="background:${bg};color:${fg}">${v ? formatCurrency(v) : "n/a"}</td>`;
+      const val = v ? (narrow ? `$${compactTick(v)}` : formatCurrency(v)) : "n/a";
+      html += `<td class="num" style="background:${bg};color:${fg}">${val}</td>`;
     }
     html += '</tr>';
   }

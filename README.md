@@ -15,15 +15,16 @@ Verdant Ledger is a static, multi-page university project for **Digital Engineer
 
 ## Run locally
 
-Use a static server because ES modules and `fetch()` need an HTTP origin:
+Node.js 20+ is required for the Chat bot API endpoint (`/api/chat`).
 
-```bash
-python -m http.server 8000
-```
+1. Copy `.env.example` to `.env` and set `API_KEY` (keep real keys out of git; on deployment set `API_KEY` as a hosting environment variable).
+2. Start the local server:
+   ```bash
+   node server.mjs
+   ```
+3. Open <http://localhost:8123/analytics.html>.
 
-Then open <http://localhost:8000/analytics.html>. You can also open `index.html` directly for the presentation pages, but the analytics tool works best over HTTP.
-
-No build or package installation is required.
+`server.mjs` serves the static site and handles `/api/chat`. The front-end never calls an external LLM API directly. If `API_KEY` is not configured, Chat bot falls back to the local deterministic sales analyst.
 
 ## Deploy to GitHub Pages
 
