@@ -509,7 +509,7 @@ dialog.lightbox::backdrop { background: rgba(11, 26, 18, 0.96); }
 
 .lightbox-caption {
   flex: 0 0 auto; width: 100%; max-width: 900px; max-height: 28vh; max-height: 28dvh;
-  margin-inline: auto; padding-inline: 16px; text-align: center;
+  margin-top: clamp(12px, 2vh, 20px); margin-inline: auto; padding-top: 4px; padding-inline: 16px; text-align: center;
   overflow-x: hidden; overflow-y: auto;
   scrollbar-width: thin; scrollbar-color: #CFE0D5 rgba(11, 26, 18, 0.96);
 }
