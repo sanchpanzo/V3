@@ -2,7 +2,7 @@
 
 This hand-in bundle contains the full file tree and the complete contents of every text/source file in the project. `PROJECT_CONTENTS.md` is generated from those files and is therefore listed in the tree but not nested inside itself. `.env` is intentionally excluded because it holds local secrets; see `.env.example`.
 
-Generated: 2026-12-01. Text/source files included: 44. Binary files documented: 1.
+Generated: 2026-12-01. Text/source files included: 45. Binary files documented: 1.
 
 ## File tree
 
@@ -53,6 +53,7 @@ Generated: 2026-12-01. Text/source files included: 44. Binary files documented: 
 │   ├── chat-constants.js
 │   ├── chatbot.js
 │   ├── data.js
+│   ├── lightbox.js
 │   ├── main.js
 │   ├── media.js
 │   ├── storage.js
@@ -1394,6 +1395,9 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; m
 .gallery-item { border: 1px solid var(--border); border-radius: var(--radius); background: #fff; overflow: hidden; }
 .gallery-figure { background: var(--bg-soft); border-bottom: 1px solid var(--border); aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; padding: 1rem; }
 .gallery-figure img, .gallery-figure svg { width: 100%; height: 100%; object-fit: cover; }
+.gallery-open { display: block; width: 100%; height: 100%; min-width: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.gallery-open:focus-visible { outline: 2px solid var(--green-800); outline-offset: -3px; }
+.gallery-open img { cursor: zoom-in; }
 .gallery-caption { padding: 1rem 1.1rem 1.1rem; }
 .gallery-caption h3 { font-size: 1rem; margin-bottom: 0.4rem; font-family: var(--sans); font-weight: 600; }
 .gallery-caption p { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 0.4rem; }
@@ -1447,6 +1451,72 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; m
 .not-found { padding: 5rem 0; min-height: 50vh; display: flex; align-items: center; }
 .not-found-code { font-family: var(--serif); font-size: clamp(4rem, 10vw, 7rem); line-height: 1; color: var(--green-100); margin-bottom: 0.5rem; }
 .not-found h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+  max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: transparent; color: #fff; overflow: hidden; opacity: 0;
+}
+.lightbox::backdrop { background: rgba(11, 26, 18, 0.94); }
+.lightbox[open] { opacity: 1; animation: lightbox-in 150ms ease both; }
+.lightbox.is-closing { animation: lightbox-out 150ms ease both; }
+@keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lightbox-out { from { opacity: 1; } to { opacity: 0; } }
+
+.lightbox-inner {
+  width: 100%; height: 100%; padding: 1rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.75rem;
+}
+.lightbox-stage {
+  position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.lightbox-image {
+  display: block; width: auto; height: auto; max-width: 90vw; max-height: 80vh;
+  max-height: min(80vh, 100%); object-fit: contain;
+  transition: opacity 120ms ease;
+}
+.lightbox-image.is-swapping { opacity: 0; }
+
+.lightbox-btn {
+  width: 44px; height: 44px; flex: 0 0 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.78); border-radius: 50%;
+  background: transparent; color: #fff; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.lightbox-btn:hover { background: var(--green-800); border-color: #fff; }
+.lightbox-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.lightbox-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lightbox-close { position: absolute; top: 1rem; right: 1rem; z-index: 2; }
+.lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; }
+.lightbox-prev { left: 0.5rem; }
+.lightbox-next { right: 0.5rem; }
+
+.lightbox-caption { width: min(90vw, 760px); max-height: 20vh; overflow: auto; text-align: center; }
+.lightbox-counter { margin: 0 0 0.2rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.72); font-variant-numeric: tabular-nums; }
+.lightbox-title { margin: 0 0 0.35rem; font-family: var(--serif); font-size: 1.15rem; color: #fff; }
+.lightbox-generated { margin: 0 0 0.35rem; font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+.lightbox-prompt { margin: 0; font-size: 0.8rem; line-height: 1.45; color: rgba(255,255,255,0.68); }
+.lightbox-more { display: none; }
+
+@media (max-width: 480px) {
+  .lightbox-image { max-width: 90vw; }
+  .lightbox-caption { width: 90vw; max-height: 24vh; }
+  .lightbox-prompt-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .lightbox-prompt.is-expanded .lightbox-prompt-text { display: block; }
+  .lightbox-more {
+    display: inline-flex; margin-top: 0.35rem; padding: 0.25rem 0.6rem; min-height: 32px;
+    border: 1px solid rgba(255,255,255,0.6); border-radius: 4px;
+    background: transparent; color: #fff; font: inherit; font-size: 0.78rem; cursor: pointer;
+  }
+  .lightbox-more:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox, .lightbox-image, .lightbox-btn { transition: none; animation: none; }
+}
 
 /* Utilities */
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -3027,7 +3097,9 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
         <div class="gallery-grid">
           <article class="gallery-item">
             <figure class="gallery-figure">
-              <img src="media/1st.png" alt="AI-generated dashboard illustration for the analytics overview, created with nano-banana." loading="lazy" width="2304" height="1728">
+              <button type="button" class="gallery-open" aria-label="Open image: Dashboard overview">
+                <img src="media/1st.png" alt="AI-generated dashboard illustration for the analytics overview, created with nano-banana." loading="lazy" width="2304" height="1728">
+              </button>
             </figure>
             <div class="gallery-caption">
               <h3>Dashboard overview</h3>
@@ -3038,7 +3110,9 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
 
           <article class="gallery-item">
             <figure class="gallery-figure">
-              <img src="media/2st.png" alt="AI-generated regional performance illustration, created with nano-banana." loading="lazy" width="2304" height="1728">
+              <button type="button" class="gallery-open" aria-label="Open image: Regional performance">
+                <img src="media/2st.png" alt="AI-generated regional performance illustration, created with nano-banana." loading="lazy" width="2304" height="1728">
+              </button>
             </figure>
             <div class="gallery-caption">
               <h3>Regional performance</h3>
@@ -3049,7 +3123,9 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
 
           <article class="gallery-item">
             <figure class="gallery-figure">
-              <img src="media/3st.png" alt="AI-generated product assortment illustration, created with nano-banana." loading="lazy" width="2304" height="1728">
+              <button type="button" class="gallery-open" aria-label="Open image: Product assortment">
+                <img src="media/3st.png" alt="AI-generated product assortment illustration, created with nano-banana." loading="lazy" width="2304" height="1728">
+              </button>
             </figure>
             <div class="gallery-caption">
               <h3>Product assortment</h3>
@@ -3060,7 +3136,9 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
 
           <article class="gallery-item">
             <figure class="gallery-figure">
-              <img src="media/4th.png" alt="AI-generated growth trend illustration, created with nano-banana." loading="lazy" width="2304" height="1728">
+              <button type="button" class="gallery-open" aria-label="Open image: Growth trend analysis">
+                <img src="media/4th.png" alt="AI-generated growth trend illustration, created with nano-banana." loading="lazy" width="2304" height="1728">
+              </button>
             </figure>
             <div class="gallery-caption">
               <h3>Growth trend analysis</h3>
@@ -3071,7 +3149,9 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
 
           <article class="gallery-item">
             <figure class="gallery-figure">
-              <img src="media/5st.png" alt="AI-generated customer and order flow illustration, created with nano-banana." loading="lazy" width="2304" height="1728">
+              <button type="button" class="gallery-open" aria-label="Open image: Customer and order flow">
+                <img src="media/5st.png" alt="AI-generated customer and order flow illustration, created with nano-banana." loading="lazy" width="2304" height="1728">
+              </button>
             </figure>
             <div class="gallery-caption">
               <h3>Customer and order flow</h3>
@@ -3082,7 +3162,9 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
 
           <article class="gallery-item">
             <figure class="gallery-figure">
-              <img src="media/6st.png" alt="AI-generated data cleaning illustration, created with nano-banana." loading="lazy" width="2304" height="1728">
+              <button type="button" class="gallery-open" aria-label="Open image: Data quality and cleaning">
+                <img src="media/6st.png" alt="AI-generated data cleaning illustration, created with nano-banana." loading="lazy" width="2304" height="1728">
+              </button>
             </figure>
             <div class="gallery-caption">
               <h3>Data quality and cleaning</h3>
@@ -3125,9 +3207,35 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
     </form>
   </section>
 
+  <dialog class="lightbox" id="image-lightbox" aria-label="Image viewer">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-btn lightbox-close" aria-label="Close image viewer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <img class="lightbox-image" alt="">
+        <button type="button" class="lightbox-btn lightbox-next" aria-label="Next image">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-caption">
+        <p class="lightbox-counter"></p>
+        <h2 class="lightbox-title"></h2>
+        <p class="lightbox-generated"></p>
+        <p class="lightbox-prompt"><span class="lightbox-prompt-text"></span><button type="button" class="lightbox-more" aria-expanded="false">Show more</button></p>
+      </div>
+      <p class="lightbox-live sr-only" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <script type="module">
     import { initShared } from "./js/main.js";
+    import { initLightbox } from "./js/lightbox.js";
     initShared();
+    initLightbox();
   </script>
 </body>
 </html>
@@ -5391,6 +5499,230 @@ export function esc(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+````
+
+### `js/lightbox.js`
+
+````js
+const FOCUSABLE = "button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
+
+export function initLightbox() {
+  const dialog = document.getElementById("image-lightbox");
+  if (!dialog) return;
+
+  // Captions stay the single source of truth for the viewer text.
+  const items = [...document.querySelectorAll(".gallery-item")].map((item, index) => {
+    const button = item.querySelector(".gallery-open");
+    const image = button?.querySelector("img");
+    const caption = item.querySelector(".gallery-caption");
+    if (!button || !image || !caption) return null;
+
+    const paragraphs = [...caption.querySelectorAll("p")].map((p) => p.textContent.trim());
+    return {
+      index,
+      button,
+      src: image.dataset.full || image.getAttribute("src"),
+      alt: image.getAttribute("alt") || "",
+      title: caption.querySelector("h3")?.textContent.trim() || `Image ${index + 1}`,
+      generated: paragraphs.find((text) => text.startsWith("Generated with:")) || "",
+      prompt: caption.querySelector(".prompt")?.textContent.trim() || "",
+    };
+  }).filter(Boolean);
+
+  if (!items.length) return;
+
+  const inner = dialog.querySelector(".lightbox-inner");
+  const stage = dialog.querySelector(".lightbox-stage");
+  const imageEl = dialog.querySelector(".lightbox-image");
+  const counterEl = dialog.querySelector(".lightbox-counter");
+  const titleEl = dialog.querySelector(".lightbox-title");
+  const generatedEl = dialog.querySelector(".lightbox-generated");
+  const promptEl = dialog.querySelector(".lightbox-prompt-text");
+  const promptWrap = dialog.querySelector(".lightbox-prompt");
+  const liveEl = dialog.querySelector(".lightbox-live");
+  const moreBtn = dialog.querySelector(".lightbox-more");
+  const prevBtn = dialog.querySelector(".lightbox-prev");
+  const nextBtn = dialog.querySelector(".lightbox-next");
+  const closeBtn = dialog.querySelector(".lightbox-close");
+
+  if (!inner || !stage || !imageEl || !counterEl || !titleEl || !generatedEl || !promptEl || !liveEl || !prevBtn || !nextBtn || !closeBtn) return;
+
+  let current = 0;
+  let opener = null;
+  let swapTimer = 0;
+  let closeTimer = 0;
+  let touchX = null;
+  let touchY = null;
+  let previousOverflow = null;
+  let pageLocked = false;
+
+  const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wrap = (index) => (index + items.length) % items.length;
+
+  // Neighbouring images are cached before the user asks for them.
+  function preload(index) {
+    [1, -1].forEach((offset) => {
+      const neighbour = new Image();
+      neighbour.src = items[wrap(index + offset)].src;
+    });
+  }
+
+  function resetPromptToggle() {
+    if (!moreBtn || !promptWrap) return;
+    promptWrap.classList.remove("is-expanded");
+    moreBtn.setAttribute("aria-expanded", "false");
+    moreBtn.textContent = "Show more";
+  }
+
+  function show(index, { animate = true } = {}) {
+    current = wrap(index);
+    const item = items[current];
+    const counter = `${current + 1} / ${items.length}`;
+    const assign = () => { imageEl.src = item.src; };
+
+    clearTimeout(swapTimer);
+    counterEl.textContent = counter;
+    titleEl.textContent = item.title;
+    generatedEl.textContent = item.generated;
+    promptEl.textContent = item.prompt;
+    imageEl.alt = item.alt;
+    liveEl.textContent = `${counter}. ${item.title}`;
+    resetPromptToggle();
+
+    if (!animate || prefersReducedMotion()) {
+      imageEl.classList.remove("is-swapping");
+      assign();
+    } else {
+      imageEl.classList.add("is-swapping");
+      swapTimer = setTimeout(() => {
+        assign();
+        imageEl.classList.remove("is-swapping");
+      }, 120);
+    }
+    preload(current);
+  }
+
+  // Overflow is locked on both elements because mobile browsers scroll the root independently.
+  function lockPage(locked) {
+    if (locked) {
+      if (pageLocked) return;
+      previousOverflow = {
+        html: document.documentElement.style.overflow,
+        body: document.body.style.overflow,
+      };
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      pageLocked = true;
+    } else {
+      if (!pageLocked) return;
+      document.documentElement.style.overflow = previousOverflow.html;
+      document.body.style.overflow = previousOverflow.body;
+      previousOverflow = null;
+      pageLocked = false;
+    }
+  }
+
+  function open(index, trigger) {
+    if (dialog.open) return;
+    opener = trigger;
+    show(index, { animate: false });
+    lockPage(true);
+    dialog.showModal();
+    closeBtn.focus();
+  }
+
+  function requestClose() {
+    if (!dialog.open || dialog.classList.contains("is-closing")) return;
+    clearTimeout(swapTimer);
+    imageEl.classList.remove("is-swapping");
+    if (prefersReducedMotion()) {
+      dialog.close();
+      return;
+    }
+    dialog.classList.add("is-closing");
+    closeTimer = setTimeout(() => {
+      dialog.classList.remove("is-closing");
+      dialog.close();
+    }, 150);
+  }
+
+  // The native modal handles most containment; this keeps Tab predictable across browsers.
+  function trapFocus(event) {
+    const focusables = [...dialog.querySelectorAll(FOCUSABLE)].filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  items.forEach((item) => {
+    item.button.addEventListener("click", () => open(item.index, item.button));
+  });
+
+  prevBtn.addEventListener("click", () => show(current - 1));
+  nextBtn.addEventListener("click", () => show(current + 1));
+  closeBtn.addEventListener("click", requestClose);
+
+  moreBtn?.addEventListener("click", () => {
+    const expanded = promptWrap.classList.toggle("is-expanded");
+    moreBtn.setAttribute("aria-expanded", String(expanded));
+    moreBtn.textContent = expanded ? "Show less" : "Show more";
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog || event.target === inner || event.target === stage) requestClose();
+  });
+
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      show(current + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      show(current - 1);
+    } else if (event.key === "Tab") {
+      trapFocus(event);
+    }
+  });
+
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    requestClose();
+  });
+
+  dialog.addEventListener("close", () => {
+    clearTimeout(swapTimer);
+    clearTimeout(closeTimer);
+    dialog.classList.remove("is-closing");
+    imageEl.classList.remove("is-swapping");
+    if (!dialog.open) lockPage(false);
+    if (opener?.isConnected) opener.focus();
+    opener = null;
+  });
+
+  stage.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 1) return;
+    touchX = event.touches[0].clientX;
+    touchY = event.touches[0].clientY;
+  }, { passive: true });
+
+  stage.addEventListener("touchend", (event) => {
+    if (touchX === null || !event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - touchX;
+    const dy = event.changedTouches[0].clientY - touchY;
+    touchX = null;
+    touchY = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      show(current + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
 }
 ````
 
