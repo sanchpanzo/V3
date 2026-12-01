@@ -83,11 +83,11 @@ Fill in the placeholders with the tools you actually used for each deliverable.
 | Deliverable | AI tool | Notes |
 |---|---|---|
 | Site structure, analytics workflow, documentation | `[TOOL NAME]` | `[how it was used and reviewed]` |
-| Gallery illustrations / prompts | `[TOOL NAME]` | `[replace SVG placeholders with generated images]` |
+| Gallery illustrations | nano-banana | Six PNG images in `media/` (`1st.png`–`6st.png`), generated from the prompts documented in `gallery.html` |
 | Media explainer animation and captions | `[TOOL NAME]` | `[how it was used and reviewed]` |
 | Ambient audio loop | `[TOOL NAME or “generated with Node.js”]` | Off by default |
 
-The gallery SVGs currently in `assets/gallery/` are placeholders authored in the project palette; each has a documented prompt in `gallery.html`.
+The six final gallery images are in `media/` (`1st.png`, `2st.png`, `3st.png`, `4th.png`, `5st.png`, `6st.png`). All were generated with nano-banana; the prompt used for each is documented in `gallery.html`. The earlier SVG placeholders remain in `assets/gallery/` as source references.
 
 ## Accessibility and quality notes
 
@@ -99,7 +99,7 @@ The gallery SVGs currently in `assets/gallery/` are placeholders authored in the
 
 ## License
 
-The **MIT License** in `LICENSE` covers the project code and documentation. Images in `assets/gallery/` are subject to the terms of the AI tools that generated them (or the tool named in placeholders if they are replaced later), and may not be covered by this code license.
+The **MIT License** in `LICENSE` covers the project code and documentation. Gallery images in `media/` were generated with nano-banana and may be subject to its terms; they are not necessarily covered by the code license.
 
 ## Demo data disclaimer
 
