@@ -7,7 +7,7 @@ Verdant Ledger is a static, multi-page university project for **Digital Engineer
 ## Project overview
 
 - **Topic:** Sales Analytics Platform: analysis of sales and visualization of key business indicators
-- **Authors:** Yrysbek Sanzhar [and second author]
+- **Authors:** Yrysbek Sanzhar and Акылбаев Карим
 - **Stack:** HTML5, CSS3, vanilla JavaScript (ES modules), no build step
 - **Libraries (CDN, pinned):** Chart.js `4.4.7`, PapaParse `5.4.1`
 - **Data processing:** CSV parsing, analysis, and storage run locally in the browser. No data is sent to a server by default.

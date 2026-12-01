@@ -214,7 +214,7 @@ coverage/
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Author: Yrysbek Sanzhar [and second author] · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p>Authors: Yrysbek Sanzhar and Акылбаев Карим · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
     </div>
   </footer>
 
@@ -309,7 +309,7 @@ coverage/
             <div class="panel-header"><div><h2>Project details</h2><p>Educational context and goals.</p></div></div>
             <div class="panel-body">
               <table class="info-table">
-                <tr><th scope="row">Author</th><td>Yrysbek Sanzhar [and second author]</td></tr>
+                <tr><th scope="row">Authors</th><td>Yrysbek Sanzhar and Акылбаев Карим</td></tr>
                 <tr><th scope="row">Discipline</th><td>Information and Communication Technologies (ICT)</td></tr>
                 <tr><th scope="row">University</th><td>Narxoz University, School of Digital Technologies</td></tr>
                 <tr><th scope="row">Educational program</th><td>Digital Engineering</td></tr>
@@ -395,7 +395,7 @@ coverage/
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Author: Yrysbek Sanzhar [and second author] · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p>Authors: Yrysbek Sanzhar and Акылбаев Карим · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
       <p class="footer-meta">Verdant Ledger is an educational sales analytics project.</p>
     </div>
   </footer>
@@ -660,7 +660,7 @@ coverage/
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Author: Yrysbek Sanzhar [and second author] · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p>Authors: Yrysbek Sanzhar and Акылбаев Карим · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
       <p class="footer-meta">Analytics calculations run locally in the browser. Demo figures are based on the bundled synthetic dataset unless you upload another CSV.</p>
     </div>
   </footer>
@@ -3191,7 +3191,7 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Author: Yrysbek Sanzhar [and second author] · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p>Authors: Yrysbek Sanzhar and Акылбаев Карим · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
       <p class="footer-meta">Gallery images were generated with nano-banana from the prompts shown above.</p>
     </div>
   </footer>
@@ -3378,7 +3378,7 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Author: Yrysbek Sanzhar [and second author] · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p>Authors: Yrysbek Sanzhar and Акылбаев Карим · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
       <p class="footer-meta">Verdant Ledger sales analytics platform. Synthetic demo data is used for educational presentation unless another CSV is uploaded by the user.</p>
     </div>
   </footer>
@@ -3538,7 +3538,7 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Author: Yrysbek Sanzhar [and second author] · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p>Authors: Yrysbek Sanzhar and Акылбаев Карим · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
       <p class="footer-meta">Report figures are calculated from the bundled synthetic demo dataset.</p>
     </div>
   </footer>
@@ -248413,7 +248413,7 @@ J� U�  ��@ �(@H      � ��h� ! �T �j  P�R �
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Author: Yrysbek Sanzhar [and second author] · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p>Authors: Yrysbek Sanzhar and Акылбаев Карим · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
       <p class="footer-meta">Media assets are used for educational presentation. Background audio does not autoplay.</p>
     </div>
   </footer>
@@ -248458,7 +248458,7 @@ Verdant Ledger is a static, multi-page university project for **Digital Engineer
 ## Project overview
 
 - **Topic:** Sales Analytics Platform: analysis of sales and visualization of key business indicators
-- **Authors:** Yrysbek Sanzhar [and second author]
+- **Authors:** Yrysbek Sanzhar and Акылбаев Карим
 - **Stack:** HTML5, CSS3, vanilla JavaScript (ES modules), no build step
 - **Libraries (CDN, pinned):** Chart.js `4.4.7`, PapaParse `5.4.1`
 - **Data processing:** CSV parsing, analysis, and storage run locally in the browser. No data is sent to a server by default.
