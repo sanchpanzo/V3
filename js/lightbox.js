@@ -25,7 +25,7 @@ export function initLightbox() {
 
   if (!items.length) return;
 
-  const inner = dialog.querySelector(".lightbox-inner");
+  const topbar = dialog.querySelector(".lightbox-topbar");
   const stage = dialog.querySelector(".lightbox-stage");
   const imageEl = dialog.querySelector(".lightbox-image");
   const counterEl = dialog.querySelector(".lightbox-counter");
@@ -33,13 +33,14 @@ export function initLightbox() {
   const generatedEl = dialog.querySelector(".lightbox-generated");
   const promptEl = dialog.querySelector(".lightbox-prompt-text");
   const promptWrap = dialog.querySelector(".lightbox-prompt");
+  const captionEl = dialog.querySelector(".lightbox-caption");
   const liveEl = dialog.querySelector(".lightbox-live");
   const moreBtn = dialog.querySelector(".lightbox-more");
   const prevBtn = dialog.querySelector(".lightbox-prev");
   const nextBtn = dialog.querySelector(".lightbox-next");
   const closeBtn = dialog.querySelector(".lightbox-close");
 
-  if (!inner || !stage || !imageEl || !counterEl || !titleEl || !generatedEl || !promptEl || !liveEl || !prevBtn || !nextBtn || !closeBtn) return;
+  if (!topbar || !stage || !imageEl || !counterEl || !titleEl || !generatedEl || !promptEl || !captionEl || !liveEl || !prevBtn || !nextBtn || !closeBtn) return;
 
   let current = 0;
   let opener = null;
@@ -62,8 +63,10 @@ export function initLightbox() {
   }
 
   function resetPromptToggle() {
-    if (!moreBtn || !promptWrap) return;
+    if (!moreBtn || !promptWrap || !captionEl) return;
     promptWrap.classList.remove("is-expanded");
+    captionEl.classList.remove("is-expanded");
+    captionEl.scrollTop = 0;
     moreBtn.setAttribute("aria-expanded", "false");
     moreBtn.textContent = "Show more";
   }
@@ -165,12 +168,14 @@ export function initLightbox() {
 
   moreBtn?.addEventListener("click", () => {
     const expanded = promptWrap.classList.toggle("is-expanded");
+    captionEl.classList.toggle("is-expanded", expanded);
+    if (!expanded) captionEl.scrollTop = 0;
     moreBtn.setAttribute("aria-expanded", String(expanded));
     moreBtn.textContent = expanded ? "Show less" : "Show more";
   });
 
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog || event.target === inner || event.target === stage) requestClose();
+    if (event.target === dialog || event.target === topbar || event.target === stage || event.target === captionEl) requestClose();
   });
 
   dialog.addEventListener("keydown", (event) => {

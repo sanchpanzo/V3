@@ -1015,7 +1015,7 @@ export const CONFIG = {
 
 /* Base reset — minimal, to keep defaults predictable across browsers. */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -1456,28 +1456,28 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; m
 .lightbox {
   position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
   max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
-  background: transparent; color: #fff; overflow: hidden; opacity: 0;
+  background: rgba(11, 26, 18, 0.96); color: #fff; overflow: hidden;
+  display: flex; flex-direction: column;
 }
-.lightbox::backdrop { background: rgba(11, 26, 18, 0.94); }
+.lightbox::backdrop { background: rgba(11, 26, 18, 0.96); }
 .lightbox[open] { opacity: 1; animation: lightbox-in 150ms ease both; }
 .lightbox.is-closing { animation: lightbox-out 150ms ease both; }
 @keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lightbox-out { from { opacity: 1; } to { opacity: 0; } }
 
-.lightbox-inner {
-  width: 100%; height: 100%; padding: 1rem;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 0.75rem;
+.lightbox-topbar {
+  flex: 0 0 auto; min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.75rem 1rem;
 }
 .lightbox-stage {
   position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
-  padding-inline: 68px;
+  padding-inline: 68px; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
 }
 .lightbox-image {
-  display: block; width: auto; height: auto; max-width: 100%; max-height: 80vh;
-  max-height: min(80vh, 100%); object-fit: contain;
-  transition: opacity 120ms ease;
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 100%;
+  object-fit: contain; transition: opacity 120ms ease;
 }
 .lightbox-image.is-swapping { opacity: 0; }
 
@@ -1491,30 +1491,38 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; m
 .lightbox-btn:hover { background: var(--green-800); border-color: #fff; }
 .lightbox-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .lightbox-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.lightbox-close { position: absolute; top: 1rem; right: 1rem; z-index: 2; }
 .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; }
 .lightbox-prev { left: 0.5rem; }
 .lightbox-next { right: 0.5rem; }
 
-.lightbox-caption { width: min(90vw, 760px); max-height: 20vh; overflow: auto; text-align: center; }
-.lightbox-counter { margin: 0 0 0.2rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.72); font-variant-numeric: tabular-nums; }
+.lightbox-caption {
+  flex: 0 0 auto; width: min(90vw, 760px); max-height: 28vh; max-height: 28dvh;
+  overflow-x: hidden; overflow-y: auto; text-align: center;
+  scrollbar-width: thin; scrollbar-color: #CFE0D5 rgba(11, 26, 18, 0.96);
+}
+.lightbox-caption.is-expanded { max-height: 35vh; max-height: 35dvh; }
+.lightbox-caption::-webkit-scrollbar { width: 6px; height: 6px; }
+.lightbox-caption::-webkit-scrollbar-track { background: rgba(11, 26, 18, 0.96); border-radius: 4px; }
+.lightbox-caption::-webkit-scrollbar-thumb { background: #CFE0D5; border-radius: 4px; }
+.lightbox-caption::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.lightbox-counter { margin: 0; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.72); font-variant-numeric: tabular-nums; }
 .lightbox-title { margin: 0 0 0.35rem; font-family: var(--serif); font-size: 1.15rem; color: #fff; }
 .lightbox-generated { margin: 0 0 0.35rem; font-size: 0.85rem; color: rgba(255,255,255,0.8); }
 .lightbox-prompt { margin: 0; font-size: 0.8rem; line-height: 1.45; color: rgba(255,255,255,0.68); }
-.lightbox-more { display: none; }
+.lightbox-prompt-text {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}
+.lightbox-prompt.is-expanded .lightbox-prompt-text { display: block; }
+.lightbox-more {
+  display: inline-flex; margin-top: 0.35rem; padding: 0.25rem 0.6rem; min-height: 32px;
+  border: 1px solid rgba(255,255,255,0.6); border-radius: 4px;
+  background: transparent; color: #fff; font: inherit; font-size: 0.78rem; cursor: pointer;
+}
+.lightbox-more:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 @media (max-width: 480px) {
   .lightbox-stage { padding-inline: 58px; }
-  .lightbox-image { max-width: 100%; }
-  .lightbox-caption { width: 90vw; max-height: 24vh; }
-  .lightbox-prompt-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .lightbox-prompt.is-expanded .lightbox-prompt-text { display: block; }
-  .lightbox-more {
-    display: inline-flex; margin-top: 0.35rem; padding: 0.25rem 0.6rem; min-height: 32px;
-    border: 1px solid rgba(255,255,255,0.6); border-radius: 4px;
-    background: transparent; color: #fff; font: inherit; font-size: 0.78rem; cursor: pointer;
-  }
-  .lightbox-more:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .lightbox-prompt-text { -webkit-line-clamp: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lightbox, .lightbox-image, .lightbox-btn { transition: none; animation: none; }
@@ -3210,27 +3218,27 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
   </section>
 
   <dialog class="lightbox" id="image-lightbox" aria-label="Image viewer">
-    <div class="lightbox-inner">
+    <div class="lightbox-topbar">
+      <p class="lightbox-counter"></p>
       <button type="button" class="lightbox-btn lightbox-close" aria-label="Close image viewer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
-      <div class="lightbox-stage">
-        <button type="button" class="lightbox-btn lightbox-nav lightbox-prev" aria-label="Previous image">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <img class="lightbox-image" alt="">
-        <button type="button" class="lightbox-btn lightbox-nav lightbox-next" aria-label="Next image">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-      <div class="lightbox-caption">
-        <p class="lightbox-counter"></p>
-        <h2 class="lightbox-title"></h2>
-        <p class="lightbox-generated"></p>
-        <p class="lightbox-prompt"><span class="lightbox-prompt-text"></span><button type="button" class="lightbox-more" aria-expanded="false">Show more</button></p>
-      </div>
-      <p class="lightbox-live sr-only" aria-live="polite"></p>
     </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-btn lightbox-nav lightbox-prev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <img class="lightbox-image" alt="">
+      <button type="button" class="lightbox-btn lightbox-nav lightbox-next" aria-label="Next image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-caption">
+      <h2 class="lightbox-title"></h2>
+      <p class="lightbox-generated"></p>
+      <p class="lightbox-prompt"><span class="lightbox-prompt-text"></span><button type="button" class="lightbox-more" aria-expanded="false">Show more</button></p>
+    </div>
+    <p class="lightbox-live sr-only" aria-live="polite"></p>
   </dialog>
 
   <script type="module">
@@ -5534,7 +5542,7 @@ export function initLightbox() {
 
   if (!items.length) return;
 
-  const inner = dialog.querySelector(".lightbox-inner");
+  const topbar = dialog.querySelector(".lightbox-topbar");
   const stage = dialog.querySelector(".lightbox-stage");
   const imageEl = dialog.querySelector(".lightbox-image");
   const counterEl = dialog.querySelector(".lightbox-counter");
@@ -5542,13 +5550,14 @@ export function initLightbox() {
   const generatedEl = dialog.querySelector(".lightbox-generated");
   const promptEl = dialog.querySelector(".lightbox-prompt-text");
   const promptWrap = dialog.querySelector(".lightbox-prompt");
+  const captionEl = dialog.querySelector(".lightbox-caption");
   const liveEl = dialog.querySelector(".lightbox-live");
   const moreBtn = dialog.querySelector(".lightbox-more");
   const prevBtn = dialog.querySelector(".lightbox-prev");
   const nextBtn = dialog.querySelector(".lightbox-next");
   const closeBtn = dialog.querySelector(".lightbox-close");
 
-  if (!inner || !stage || !imageEl || !counterEl || !titleEl || !generatedEl || !promptEl || !liveEl || !prevBtn || !nextBtn || !closeBtn) return;
+  if (!topbar || !stage || !imageEl || !counterEl || !titleEl || !generatedEl || !promptEl || !captionEl || !liveEl || !prevBtn || !nextBtn || !closeBtn) return;
 
   let current = 0;
   let opener = null;
@@ -5571,8 +5580,10 @@ export function initLightbox() {
   }
 
   function resetPromptToggle() {
-    if (!moreBtn || !promptWrap) return;
+    if (!moreBtn || !promptWrap || !captionEl) return;
     promptWrap.classList.remove("is-expanded");
+    captionEl.classList.remove("is-expanded");
+    captionEl.scrollTop = 0;
     moreBtn.setAttribute("aria-expanded", "false");
     moreBtn.textContent = "Show more";
   }
@@ -5674,12 +5685,14 @@ export function initLightbox() {
 
   moreBtn?.addEventListener("click", () => {
     const expanded = promptWrap.classList.toggle("is-expanded");
+    captionEl.classList.toggle("is-expanded", expanded);
+    if (!expanded) captionEl.scrollTop = 0;
     moreBtn.setAttribute("aria-expanded", String(expanded));
     moreBtn.textContent = expanded ? "Show less" : "Show more";
   });
 
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog || event.target === inner || event.target === stage) requestClose();
+    if (event.target === dialog || event.target === topbar || event.target === stage || event.target === captionEl) requestClose();
   });
 
   dialog.addEventListener("keydown", (event) => {
