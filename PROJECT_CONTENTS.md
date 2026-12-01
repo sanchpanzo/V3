@@ -1471,10 +1471,11 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; m
 }
 .lightbox-stage {
   position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
+  padding-inline: 68px;
   display: flex; align-items: center; justify-content: center;
 }
 .lightbox-image {
-  display: block; width: auto; height: auto; max-width: 90vw; max-height: 80vh;
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 80vh;
   max-height: min(80vh, 100%); object-fit: contain;
   transition: opacity 120ms ease;
 }
@@ -1503,7 +1504,8 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; m
 .lightbox-more { display: none; }
 
 @media (max-width: 480px) {
-  .lightbox-image { max-width: 90vw; }
+  .lightbox-stage { padding-inline: 58px; }
+  .lightbox-image { max-width: 100%; }
   .lightbox-caption { width: 90vw; max-height: 24vh; }
   .lightbox-prompt-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .lightbox-prompt.is-expanded .lightbox-prompt-text { display: block; }
@@ -3213,11 +3215,11 @@ ORD-2500,2025-01-12,Resistance Bands,Fitness,East,Partner,6,24.99,0.00,11.00,C01
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
       <div class="lightbox-stage">
-        <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous image">
+        <button type="button" class="lightbox-btn lightbox-nav lightbox-prev" aria-label="Previous image">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
         <img class="lightbox-image" alt="">
-        <button type="button" class="lightbox-btn lightbox-next" aria-label="Next image">
+        <button type="button" class="lightbox-btn lightbox-nav lightbox-next" aria-label="Next image">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
