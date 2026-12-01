@@ -48,8 +48,6 @@ export function initLightbox() {
   let closeTimer = 0;
   let touchX = null;
   let touchY = null;
-  let previousOverflow = null;
-  let pageLocked = false;
 
   const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wrap = (index) => (index + items.length) % items.length;
@@ -99,24 +97,9 @@ export function initLightbox() {
     preload(current);
   }
 
-  // Overflow is locked on both elements because mobile browsers scroll the root independently.
+  // The class holds the page still while the modal dialog owns input.
   function lockPage(locked) {
-    if (locked) {
-      if (pageLocked) return;
-      previousOverflow = {
-        html: document.documentElement.style.overflow,
-        body: document.body.style.overflow,
-      };
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-      pageLocked = true;
-    } else {
-      if (!pageLocked) return;
-      document.documentElement.style.overflow = previousOverflow.html;
-      document.body.style.overflow = previousOverflow.body;
-      previousOverflow = null;
-      pageLocked = false;
-    }
+    document.documentElement.classList.toggle("lightbox-open", locked);
   }
 
   function open(index, trigger) {
@@ -200,7 +183,7 @@ export function initLightbox() {
     clearTimeout(closeTimer);
     dialog.classList.remove("is-closing");
     imageEl.classList.remove("is-swapping");
-    if (!dialog.open) lockPage(false);
+    lockPage(false);
     if (opener?.isConnected) opener.focus();
     opener = null;
   });

@@ -1453,14 +1453,15 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; m
 .not-found h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
 
 /* Lightbox */
-.lightbox {
+html.lightbox-open { overflow: hidden; }
+dialog.lightbox {
   position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
   max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
   background: rgba(11, 26, 18, 0.96); color: #fff; overflow: hidden;
-  display: flex; flex-direction: column;
+  display: none;
 }
-.lightbox::backdrop { background: rgba(11, 26, 18, 0.96); }
-.lightbox[open] { opacity: 1; animation: lightbox-in 150ms ease both; }
+dialog.lightbox[open] { display: flex; flex-direction: column; animation: lightbox-in 150ms ease both; }
+dialog.lightbox::backdrop { background: rgba(11, 26, 18, 0.96); }
 .lightbox.is-closing { animation: lightbox-out 150ms ease both; }
 @keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lightbox-out { from { opacity: 1; } to { opacity: 0; } }
@@ -1468,7 +1469,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; m
 .lightbox-topbar {
   flex: 0 0 auto; min-height: 56px;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 0.75rem 1rem;
+  padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.75rem;
 }
 .lightbox-stage {
   position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
@@ -1496,8 +1497,9 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; m
 .lightbox-next { right: 0.5rem; }
 
 .lightbox-caption {
-  flex: 0 0 auto; width: min(90vw, 760px); max-height: 28vh; max-height: 28dvh;
-  overflow-x: hidden; overflow-y: auto; text-align: center;
+  flex: 0 0 auto; width: 100%; max-width: 900px; max-height: 28vh; max-height: 28dvh;
+  margin-inline: auto; padding-inline: 16px; text-align: center;
+  overflow-x: hidden; overflow-y: auto;
   scrollbar-width: thin; scrollbar-color: #CFE0D5 rgba(11, 26, 18, 0.96);
 }
 .lightbox-caption.is-expanded { max-height: 35vh; max-height: 35dvh; }
@@ -5565,8 +5567,6 @@ export function initLightbox() {
   let closeTimer = 0;
   let touchX = null;
   let touchY = null;
-  let previousOverflow = null;
-  let pageLocked = false;
 
   const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wrap = (index) => (index + items.length) % items.length;
@@ -5616,24 +5616,9 @@ export function initLightbox() {
     preload(current);
   }
 
-  // Overflow is locked on both elements because mobile browsers scroll the root independently.
+  // The class holds the page still while the modal dialog owns input.
   function lockPage(locked) {
-    if (locked) {
-      if (pageLocked) return;
-      previousOverflow = {
-        html: document.documentElement.style.overflow,
-        body: document.body.style.overflow,
-      };
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-      pageLocked = true;
-    } else {
-      if (!pageLocked) return;
-      document.documentElement.style.overflow = previousOverflow.html;
-      document.body.style.overflow = previousOverflow.body;
-      previousOverflow = null;
-      pageLocked = false;
-    }
+    document.documentElement.classList.toggle("lightbox-open", locked);
   }
 
   function open(index, trigger) {
@@ -5717,7 +5702,7 @@ export function initLightbox() {
     clearTimeout(closeTimer);
     dialog.classList.remove("is-closing");
     imageEl.classList.remove("is-swapping");
-    if (!dialog.open) lockPage(false);
+    lockPage(false);
     if (opener?.isConnected) opener.focus();
     opener = null;
   });
