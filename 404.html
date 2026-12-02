@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-title="notFound.title" data-i18n-desc="notFound.desc" data-i18n-og-title="notFound.ogTitle">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,25 +15,24 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body data-page="404">
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="index.html" aria-label="Verdant Ledger home">
+      <a class="brand" href="index.html" aria-label="Verdant Ledger home" data-i18n-attr="aria-label:nav.homeLabel">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#14532D"/><path d="M18 44 L18 20 L23 20 L23 39 L31 39 L31 24 L36 24 L36 39 L46 39 L46 44 Z" fill="#FFFFFF"/><rect x="40" y="20" width="6" height="14" fill="#C49A5A"/></svg>
         <span>Verdant Ledger</span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu" data-i18n-attr="aria-label:nav.menuOpen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-i18n-attr="aria-label:nav.primary">
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="analytics.html">Analytics</a></li>
-          <li><a href="insights.html">Report</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="media.html">Media</a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="analytics.html" data-i18n="nav.analytics">Analytics</a></li>
+          <li><a href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a href="media.html" data-i18n="nav.media">Media</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
         </ul>
       </nav>
     </div>
@@ -56,30 +55,31 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Authors: Yrysbek Sanzhar and Акылбаев Карим · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p data-i18n="footer.credit">Authors: Yrysbek Sanzhar and Акылбаев Карим · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p class="rate-line" id="rate-line" hidden></p>
     </div>
   </footer>
 
-  <button class="chat-fab" id="chat-fab" type="button" aria-label="Open chat bot" aria-expanded="false" aria-controls="chat-widget">
+  <button class="chat-fab" id="chat-fab" type="button" aria-label="Open chat bot" aria-expanded="false" aria-controls="chat-widget" data-i18n-attr="aria-label:chat.open">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
   </button>
-  <section class="chat-widget" id="chat-widget" aria-hidden="true" aria-label="Chat bot">
+  <section class="chat-widget" id="chat-widget" aria-hidden="true" aria-label="Chat bot" data-i18n-attr="aria-label:chat.title">
     <div class="chat-widget-header">
-      <div><h2>Chat bot</h2><p>Sales analyst mode</p></div>
-      <button class="chat-close" id="chat-close" type="button" aria-label="Close chat bot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div><h2 data-i18n="chat.title">Chat bot</h2><p data-i18n="chat.mode">Sales analyst mode</p></div>
+      <button class="chat-close" id="chat-close" type="button" aria-label="Close chat bot" data-i18n-attr="aria-label:chat.close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="chat-log" id="chat-log" aria-live="polite">
-      <div class="chat-msg bot"><div>I analyze sales data from this site. Ask about revenue, products, trends, or charts.</div><div class="meta">Sales analyst mode</div></div>
+      <div class="chat-msg bot"><div class="chat-msg-body" data-i18n="chat.greeting">I analyze sales data from this site. Ask about revenue, products, trends, or charts.</div><div class="meta" data-i18n="chat.mode">Sales analyst mode</div></div>
     </div>
     <div class="chat-suggestions" id="chat-suggestions">
-      <button type="button" class="chip" data-question="How does the analytics tool work?">How it works</button>
-      <button type="button" class="chip" data-question="What is in the demo dataset?">Demo data</button>
-      <button type="button" class="chip" data-question="Is my CSV uploaded to a server?">Privacy</button>
+      <button type="button" class="chip" data-question="How does the analytics tool work?" data-i18n-question="chat.qHow" data-i18n="chat.suggHow">How it works</button>
+      <button type="button" class="chip" data-question="What is in the demo dataset?" data-i18n-question="chat.qDemo" data-i18n="chat.suggDemo">Demo data</button>
+      <button type="button" class="chip" data-question="Is my CSV uploaded to a server?" data-i18n-question="chat.qPrivacy" data-i18n="chat.suggPrivacy">Privacy</button>
     </div>
     <form class="chat-compose" id="chat-form">
-      <label class="sr-only" for="chat-input">Ask a question</label>
-      <input id="chat-input" type="text" autocomplete="off" placeholder="Ask about sales..." maxlength="100">
-      <button class="btn btn-primary btn-sm" type="submit">Send</button>
+      <label class="sr-only" for="chat-input" data-i18n="chat.inputLabel">Ask a question</label>
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Ask about sales..." maxlength="100" data-i18n-attr="placeholder:chat.placeholder">
+      <button class="btn btn-primary btn-sm" type="submit" data-i18n="common.send">Send</button>
     </form>
   </section>
 

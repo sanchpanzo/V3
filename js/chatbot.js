@@ -1,11 +1,8 @@
 import { CONFIG } from "../config.js";
 import { CHAT_LIMITS, CHAT_CHART_IDS } from "./chat-constants.js";
 import { createAgent, buildSalesSummary, chartCatalog } from "./agent.js";
-
-const REPEATED_MSG = "Repeated request. Please ask a different question.";
-const EMPTY_MSG = "Please enter a sales question.";
-const GENERIC_ERROR = "The chat service is temporarily unavailable. Please try again.";
-const RATE_LIMIT_MSG = "Too many requests. Please wait a minute and try again.";
+import { t, getLang, subscribe as subscribeLang } from "./i18n.js";
+import { getDisplayCurrency, subscribe as subscribeCurrency } from "./currency.js";
 
 export function initChatbot({ getRows, getDatasetLabel } = {}) {
   const widget = document.getElementById("chat-widget");
@@ -36,10 +33,14 @@ export function initChatbot({ getRows, getDatasetLabel } = {}) {
   });
 
   suggestions?.addEventListener("click", async (e) => {
-    const btn = e.target.closest("[data-question]");
+    const btn = e.target.closest("[data-question], [data-i18n-question]");
     if (!btn) return;
-    await submit(btn.getAttribute("data-question") || "");
+    const qKey = btn.getAttribute("data-i18n-question");
+    const q = qKey ? t(qKey) : (btn.getAttribute("data-question") || "");
+    await submit(q);
   });
+
+  subscribeLang(() => { updateCounter(form, input); });
 
   function toggle(open) {
     widget.classList.toggle("open", open);
@@ -52,22 +53,22 @@ export function initChatbot({ getRows, getDatasetLabel } = {}) {
   async function submit(raw) {
     if (busy) return;
     const q = normalizeInput(raw);
-    if (!q) { addMsg(log, "bot", EMPTY_MSG, "Sales analyst mode"); return; }
-    if (q.toLowerCase() === lastQuestion) { addMsg(log, "bot", REPEATED_MSG, "Sales analyst mode"); return; }
+    if (!q) { addMsg(log, "bot", t("chat.empty"), t("chat.mode")); return; }
+    if (q.toLowerCase() === lastQuestion) { addMsg(log, "bot", t("chat.repeated"), t("chat.mode")); return; }
     lastQuestion = q.toLowerCase();
     input.value = "";
     updateCounter(form, input);
     addMsg(log, "user", q);
     busy = true;
-    const pending = addMsg(log, "bot", "Analyzing sales data...", "Sales analyst mode");
+    const pending = addMsg(log, "bot", t("chat.analyzing"), t("chat.mode"));
     try {
       const res = await askBot(q, rowsFn(), labelFn(), history, agent);
-      setMsg(pending, res.text, "Sales analyst mode");
+      setMsg(pending, res.text, t("chat.mode"));
       renderChartInChat(res.chart_id, pending);
       history.push({ role: "user", content: q }, { role: "assistant", content: res.text });
       trimHistory(history);
     } catch {
-      setMsg(pending, GENERIC_ERROR, "Sales analyst mode");
+      setMsg(pending, t("chat.unavailable"), t("chat.mode"));
     } finally {
       busy = false;
       log.scrollTop = log.scrollHeight;
@@ -75,7 +76,7 @@ export function initChatbot({ getRows, getDatasetLabel } = {}) {
   }
 
   if (!log.children.length) {
-    addMsg(log, "bot", "I analyze sales data from this site. Ask about revenue, products, trends, or charts.", "Sales analyst mode");
+    addMsg(log, "bot", t("chat.greeting"), t("chat.mode"));
   }
 
   return { addMsg: (role, text, meta) => addMsg(log, role, text, meta), ask: submit, toggle };
@@ -147,6 +148,8 @@ async function askBot(question, rows, label, history, agent) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         question,
+        lang: getLang(),
+        displayCurrency: getDisplayCurrency(),
         history: history.slice(-CHAT_LIMITS.MAX_HISTORY_MESSAGES),
         salesData: buildSalesSummary(rows, label),
         charts: chartCatalog(),
@@ -156,14 +159,14 @@ async function askBot(question, rows, label, history, agent) {
       // Server has no API key configured; use local sales analyst.
       return await agent.ask(question);
     }
-    if (res.status === 429) return { text: RATE_LIMIT_MSG, chart_id: null };
+    if (res.status === 429) return { text: t("chat.rateLimit"), chart_id: null };
     if (!res.ok) {
       const data = await safeJson(res);
-      return { text: sanitizeReply(data?.error) || GENERIC_ERROR, chart_id: null };
+      return { text: sanitizeReply(data?.error) || t("chat.unavailable"), chart_id: null };
     }
     const data = await res.json();
     return {
-      text: sanitizeReply(data?.text) || "The data is not available.",
+      text: sanitizeReply(data?.text) || t("chat.noData"),
       chart_id: CHAT_CHART_IDS.includes(data?.chart_id) ? data.chart_id : null,
     };
   } catch {

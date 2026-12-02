@@ -21,6 +21,7 @@
   --header-h: 72px;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --cur-sans: "IBM Plex Sans", "Noto Sans", Roboto, "Segoe UI", Arial, sans-serif;
   --transition: 180ms ease;
 }
 
@@ -122,7 +123,8 @@ h3 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
 }
 .nav-toggle:hover { border-color: var(--border-strong); background: var(--bg-soft); }
 .nav-toggle svg { width: 22px; height: 22px; }
-.site-nav ul { list-style: none; display: flex; gap: 0.25rem; margin: 0; padding: 0; }
+.site-nav { display: flex; align-items: center; justify-content: center; flex: 1; gap: 0.75rem; min-width: 0; }
+.site-nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; margin: 0; padding: 0; }
 .site-nav a {
   display: inline-block; padding: 0.55rem 0.85rem; border-radius: var(--radius);
   color: var(--text-muted); text-decoration: none; font-size: 0.94rem; font-weight: 500;
@@ -132,15 +134,55 @@ h3 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
 .site-nav a[aria-current="page"] {
   color: var(--green-800); background: var(--bg-muted); font-weight: 600;
 }
-@media (max-width: 860px) {
-  .nav-toggle { display: inline-flex; }
+
+/* Header language/currency controls */
+.header-controls { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex-shrink: 0; }
+.header-select-wrap { display: inline-flex; align-items: center; margin: 0; }
+.header-select {
+  min-height: 36px; padding: 0.35rem 1.75rem 0.35rem 0.6rem;
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234A5C52' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.55rem center;
+  color: var(--text); font: inherit; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em;
+  cursor: pointer; appearance: none; -webkit-appearance: none;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+.header-select:hover { border-color: var(--green-600); background-color: var(--bg-soft); }
+.header-select:focus-visible { outline: 3px solid rgba(30,107,58,0.25); outline-offset: 1px; border-color: var(--green-600); }
+.rate-status-note { font-size: 0.72rem; color: #7A5621; line-height: 1.3; max-width: 14rem; }
+.rate-status-note[hidden] { display: none !important; }
+.rate-line { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; }
+.rate-line a { color: var(--green-800); }
+.rate-line[hidden] { display: none !important; }
+.cur-symbol { font-family: var(--cur-sans); }
+
+@media (max-width: 768px) {
+  .nav-toggle { display: inline-flex; order: 3; margin-left: 0.25rem; }
+  .header-controls { order: 2; margin-left: auto; gap: 0.35rem; }
   .site-nav {
-    display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0;
+    order: 4; flex: 1 1 100%; display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0;
     background: #fff; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem 1rem;
   }
   .site-nav.open { display: block; }
-  .site-nav ul { flex-direction: column; gap: 0.15rem; }
+  .site-nav ul { flex-direction: column; gap: 0.15rem; margin: 0; }
   .site-nav a { display: block; padding: 0.7rem 0.85rem; }
+  .header-select { min-height: 34px; padding: 0.3rem 1.5rem 0.3rem 0.45rem; font-size: 0.78rem; max-width: 5.5rem; }
+  .rate-status-note { flex-basis: 100%; max-width: none; font-size: 0.7rem; }
+}
+
+@media (max-width: 380px) {
+  .nav-wrap { gap: 0.4rem; }
+  .brand { font-size: 1.25rem; gap: 0.45rem; }
+  .brand-mark { width: 24px; height: 24px; flex-basis: 24px; }
+  .header-controls { gap: 0.25rem; }
+  .header-select { max-width: 4.8rem; padding-right: 1.3rem; font-size: 0.74rem; }
+  .nav-toggle { width: 40px; height: 40px; }
+}
+
+@media (max-width: 360px) {
+  .brand { font-size: 1.15rem; gap: 0.35rem; }
+  .header-select { max-width: 4.4rem; padding-left: 0.35rem; padding-right: 1.2rem; }
 }
 
 /* Buttons */

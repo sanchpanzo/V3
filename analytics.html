@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-title="analytics.title" data-i18n-desc="analytics.desc" data-i18n-og-title="analytics.ogTitle">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,25 +15,24 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body data-page="analytics">
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="index.html" aria-label="Verdant Ledger home">
+      <a class="brand" href="index.html" aria-label="Verdant Ledger home" data-i18n-attr="aria-label:nav.homeLabel">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#14532D"/><path d="M18 44 L18 20 L23 20 L23 39 L31 39 L31 24 L36 24 L36 39 L46 39 L46 44 Z" fill="#FFFFFF"/><rect x="40" y="20" width="6" height="14" fill="#C49A5A"/></svg>
         <span>Verdant Ledger</span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu" data-i18n-attr="aria-label:nav.menuOpen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-i18n-attr="aria-label:nav.primary">
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="analytics.html" aria-current="page">Analytics</a></li>
-          <li><a href="insights.html">Report</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="media.html">Media</a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="analytics.html" aria-current="page" data-i18n="nav.analytics">Analytics</a></li>
+          <li><a href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a href="media.html" data-i18n="nav.media">Media</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
         </ul>
       </nav>
     </div>
@@ -42,10 +41,10 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <p class="eyebrow">Analytics tool</p>
-        <h1>Analyze sales data in the browser</h1>
-        <p>Upload a CSV file or load the bundled synthetic demo dataset. The tool maps columns, reports cleaning steps, calculates KPIs, renders charts, filters records, and generates plain-language findings. No data is sent to a server.</p>
-        <p class="meta" id="dataset-label">Current dataset: none loaded. Load the synthetic demo data or upload your own CSV.</p>
+        <p class="eyebrow" data-i18n="analytics.eyebrow">Analytics tool</p>
+        <h1 data-i18n="analytics.h1">Analyze sales data in the browser</h1>
+        <p data-i18n="analytics.lead">Upload a CSV file or load the bundled synthetic demo dataset. The tool maps columns, reports cleaning steps, calculates KPIs, renders charts, filters records, and generates plain-language findings. No data is sent to a server.</p>
+        <p class="meta" id="dataset-label" data-i18n="analytics.datasetNone">Current dataset: none loaded. Load the synthetic demo data or upload your own CSV.</p>
       </div>
     </section>
 
@@ -53,41 +52,50 @@
       <div class="container">
         <div class="grid-2">
           <div class="panel">
-            <div class="panel-header"><div><h2>1. Load data</h2><p>Accepts .csv with comma, semicolon, or tab delimiters. UTF-8 and UTF-8 with BOM are supported.</p></div></div>
+            <div class="panel-header"><div><h2 data-i18n="analytics.loadTitle">1. Load data</h2><p data-i18n="analytics.loadDesc">Accepts .csv with comma, semicolon, or tab delimiters. UTF-8 and UTF-8 with BOM are supported.</p></div></div>
             <div class="panel-body">
               <div class="restore-line" id="restore-line" hidden>
                 <p class="status-line success" id="restore-status" role="status" aria-live="polite"></p>
-                <button class="btn btn-secondary btn-sm" type="button" id="remove-saved">Remove saved data</button>
+                <button class="btn btn-secondary btn-sm" type="button" id="remove-saved" data-i18n="analytics.removeSaved">Remove saved data</button>
               </div>
               <p class="status-line error" id="storage-status" role="status" aria-live="polite" hidden></p>
               <div class="upload-zone" id="upload-zone">
-                <p class="upload-title">Drop a CSV file here</p>
-                <p>Or choose a file from your device. The analysis runs locally in your browser.</p>
+                <p class="upload-title" data-i18n="analytics.dropTitle">Drop a CSV file here</p>
+                <p data-i18n="analytics.dropDesc">Or choose a file from your device. The analysis runs locally in your browser.</p>
                 <div class="upload-actions">
-                  <label class="btn btn-primary" for="file-input">Choose CSV file</label>
+                  <label class="btn btn-primary" for="file-input" data-i18n="analytics.chooseFile">Choose CSV file</label>
                   <input class="file-input" id="file-input" type="file" accept=".csv,text/csv">
-                  <button class="btn btn-secondary" type="button" id="load-demo">Load demo dataset</button>
-                  <a class="btn btn-secondary" href="data/demo_sales.csv" download>Download sample CSV</a>
+                  <button class="btn btn-secondary" type="button" id="load-demo" data-i18n="analytics.loadDemo">Load demo dataset</button>
+                  <a class="btn btn-secondary" href="data/demo_sales.csv" download data-i18n="analytics.downloadSample">Download sample CSV</a>
                 </div>
-                <p class="small text-muted" style="margin-top:0.75rem">Expected columns: order_id, date, product, category, region, channel, quantity, unit_price, discount, cost, customer_id.</p>
-                <p class="status-line" id="upload-status" aria-live="polite">No file loaded yet.</p>
+                <p class="small text-muted" style="margin-top:0.75rem" data-i18n="analytics.expectedCols">Expected columns: order_id, date, product, category, region, channel, quantity, unit_price, discount, cost, customer_id.</p>
+                <p class="status-line" id="upload-status" aria-live="polite" data-i18n="analytics.noFile">No file loaded yet.</p>
               </div>
-              <p class="small text-muted" style="margin-top:0.75rem">The file is stored only in this browser on this device and is never uploaded anywhere.</p>
+              <p class="small text-muted" style="margin-top:0.75rem" data-i18n="analytics.localNote">The file is stored only in this browser on this device and is never uploaded anywhere.</p>
               <div id="file-meta" class="small mt-0" style="margin-top:1rem;color:var(--text-muted)"></div>
             </div>
           </div>
 
           <div class="panel">
-            <div class="panel-header"><div><h2>2. Column mapping</h2><p>Auto-detected fields can be corrected before analysis.</p></div></div>
+            <div class="panel-header"><div><h2 data-i18n="analytics.mapTitle">2. Column mapping</h2><p data-i18n="analytics.mapDesc">Auto-detected fields can be corrected before analysis.</p></div></div>
             <div class="panel-body">
               <form id="mapping-form">
                 <div class="mapping-grid" id="mapping-grid">
-                  <p class="small text-muted">Load a dataset to configure column mapping.</p>
+                  <p class="small text-muted" data-i18n="analytics.mapPrompt">Load a dataset to configure column mapping.</p>
+                </div>
+                <div class="file-currency-row" id="file-currency-row" hidden>
+                  <label class="file-currency-label" for="file-currency" data-i18n="analytics.fileCurrency">File currency</label>
+                  <select id="file-currency" class="file-currency-select">
+                    <option value="USD">USD ($)</option>
+                    <option value="KZT">KZT (₸)</option>
+                  </select>
+                  <p class="small text-muted file-currency-note" id="file-currency-note" data-i18n="analytics.fileCurrencyNote">Detected from file. Confirm if needed.</p>
                 </div>
                 <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
-                  <button class="btn btn-primary" type="submit" id="apply-mapping" disabled>Apply mapping and analyze</button>
+                  <button class="btn btn-primary" type="submit" id="apply-mapping" disabled data-i18n="analytics.applyMapping">Apply mapping and analyze</button>
                 </div>
                 <p class="status-line" id="mapping-status" aria-live="polite"></p>
+                <p class="status-line" id="analysis-status" aria-live="polite"></p>
               </form>
             </div>
           </div>
@@ -98,30 +106,30 @@
     <section class="section section-soft" id="cleaning-section">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Data quality</p>
-          <h2>Cleaning report</h2>
-          <p>The report shows how raw records were prepared before KPI and chart calculations.</p>
+          <p class="eyebrow" data-i18n="analytics.cleanEyebrow">Data quality</p>
+          <h2 data-i18n="analytics.cleanTitle">Cleaning report</h2>
+          <p data-i18n="analytics.cleanDesc">The report shows how raw records were prepared before KPI and chart calculations.</p>
         </div>
-        <div class="panel"><div class="panel-body" id="cleaning-report"><p class="text-muted mb-0">Load and map a dataset to see the cleaning report.</p></div></div>
+        <div class="panel"><div class="panel-body" id="cleaning-report"><p class="text-muted mb-0" data-i18n="analytics.cleanPrompt">Load and map a dataset to see the cleaning report.</p></div></div>
       </div>
     </section>
 
     <section class="section" id="kpi-section">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Key performance indicators</p>
-          <h2>Business summary</h2>
-          <p>KPIs update with the active filters. Values are calculated from the loaded dataset.</p>
+          <p class="eyebrow" data-i18n="analytics.kpiEyebrow">Key performance indicators</p>
+          <h2 data-i18n="analytics.kpiTitle">Business summary</h2>
+          <p data-i18n="analytics.kpiDesc">KPIs update with the active filters. Values are calculated from the loaded dataset.</p>
         </div>
         <div class="kpi-grid" id="kpi-grid" aria-live="polite">
-          <div class="kpi-card"><div class="kpi-label">Total revenue</div><div class="kpi-value">No data</div><p class="kpi-note">Sum of revenue for filtered rows.</p></div>
-          <div class="kpi-card"><div class="kpi-label">Total profit</div><div class="kpi-value">No data</div><p class="kpi-note">Revenue minus quantity × cost.</p></div>
-          <div class="kpi-card"><div class="kpi-label">Profit margin</div><div class="kpi-value">No data</div><p class="kpi-note">Profit divided by revenue.</p></div>
-          <div class="kpi-card"><div class="kpi-label">Orders</div><div class="kpi-value">No data</div><p class="kpi-note">Count of unique orders in the filtered data.</p></div>
-          <div class="kpi-card"><div class="kpi-label">Average order value</div><div class="kpi-value">No data</div><p class="kpi-note">Total revenue divided by order count.</p></div>
-          <div class="kpi-card"><div class="kpi-label">Units sold</div><div class="kpi-value">No data</div><p class="kpi-note">Sum of quantity across filtered rows.</p></div>
-          <div class="kpi-card"><div class="kpi-label">Growth vs previous month</div><div class="kpi-value">No data</div><p class="kpi-note">Latest month revenue versus the month before it.</p></div>
-          <div class="kpi-card"><div class="kpi-label">Unique customers</div><div class="kpi-value">No data</div><p class="kpi-note">Distinct customer IDs in filtered rows.</p></div>
+          <div class="kpi-card"><div class="kpi-label" data-i18n="analytics.kpiRevenue">Total revenue</div><div class="kpi-value" data-i18n="common.noData">No data</div><p class="kpi-note" data-i18n="analytics.kpiRevenueNote">Sum of revenue for filtered rows.</p></div>
+          <div class="kpi-card"><div class="kpi-label" data-i18n="analytics.kpiProfit">Total profit</div><div class="kpi-value" data-i18n="common.noData">No data</div><p class="kpi-note" data-i18n="analytics.kpiProfitNote">Revenue minus quantity × cost.</p></div>
+          <div class="kpi-card"><div class="kpi-label" data-i18n="analytics.kpiMargin">Profit margin</div><div class="kpi-value" data-i18n="common.noData">No data</div><p class="kpi-note" data-i18n="analytics.kpiMarginNote">Profit divided by revenue.</p></div>
+          <div class="kpi-card"><div class="kpi-label" data-i18n="analytics.kpiOrders">Orders</div><div class="kpi-value" data-i18n="common.noData">No data</div><p class="kpi-note" data-i18n="analytics.kpiOrdersNote">Count of unique orders in the filtered data.</p></div>
+          <div class="kpi-card"><div class="kpi-label" data-i18n="analytics.kpiAov">Average order value</div><div class="kpi-value" data-i18n="common.noData">No data</div><p class="kpi-note" data-i18n="analytics.kpiAovNote">Total revenue divided by order count.</p></div>
+          <div class="kpi-card"><div class="kpi-label" data-i18n="analytics.kpiUnits">Units sold</div><div class="kpi-value" data-i18n="common.noData">No data</div><p class="kpi-note" data-i18n="analytics.kpiUnitsNote">Sum of quantity across filtered rows.</p></div>
+          <div class="kpi-card"><div class="kpi-label" data-i18n="analytics.kpiGrowth">Growth vs previous month</div><div class="kpi-value" data-i18n="common.noData">No data</div><p class="kpi-note" data-i18n="analytics.kpiGrowthNote">Latest month revenue versus the month before it.</p></div>
+          <div class="kpi-card"><div class="kpi-label" data-i18n="analytics.kpiCustomers">Unique customers</div><div class="kpi-value" data-i18n="common.noData">No data</div><p class="kpi-note" data-i18n="analytics.kpiCustomersNote">Distinct customer IDs in filtered rows.</p></div>
         </div>
       </div>
     </section>
@@ -129,17 +137,17 @@
     <section class="section section-soft" id="filters-section">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Filters</p>
-          <h2>Focus the analysis</h2>
-          <p>Date range, category, and region filters update KPIs, charts, and the table together.</p>
+          <p class="eyebrow" data-i18n="analytics.filterEyebrow">Filters</p>
+          <h2 data-i18n="analytics.filterTitle">Focus the analysis</h2>
+          <p data-i18n="analytics.filterDesc">Date range, category, and region filters update KPIs, charts, and the table together.</p>
         </div>
         <div class="panel"><div class="panel-body">
           <div class="table-controls" style="margin-bottom:0">
-            <div class="field"><label for="filter-from">From date</label><input type="date" id="filter-from"></div>
-            <div class="field"><label for="filter-to">To date</label><input type="date" id="filter-to"></div>
-            <div class="field"><label for="filter-category">Category</label><select id="filter-category"><option value="">All categories</option></select></div>
-            <div class="field"><label for="filter-region">Region</label><select id="filter-region"><option value="">All regions</option></select></div>
-            <div class="field" style="flex:0 0 auto"><label class="sr-only" for="reset-filters">Reset</label><button class="btn btn-ghost" type="button" id="reset-filters">Reset filters</button></div>
+            <div class="field"><label for="filter-from" data-i18n="analytics.fromDate">From date</label><input type="date" id="filter-from"></div>
+            <div class="field"><label for="filter-to" data-i18n="analytics.toDate">To date</label><input type="date" id="filter-to"></div>
+            <div class="field"><label for="filter-category" data-i18n="analytics.category">Category</label><select id="filter-category"><option value="" data-i18n="analytics.allCategories">All categories</option></select></div>
+            <div class="field"><label for="filter-region" data-i18n="analytics.region">Region</label><select id="filter-region"><option value="" data-i18n="analytics.allRegions">All regions</option></select></div>
+            <div class="field" style="flex:0 0 auto"><label class="sr-only" for="reset-filters" data-i18n="common.reset">Reset</label><button class="btn btn-ghost" type="button" id="reset-filters" data-i18n="analytics.resetFilters">Reset filters</button></div>
           </div>
         </div></div>
       </div>
@@ -148,18 +156,18 @@
     <section class="section" id="charts-section">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Visualizations</p>
-          <h2>Charts and patterns</h2>
-          <p>Charts use the dark green palette, labeled axes, readable tooltips, and no 3D effects. Charts that cannot be built from available columns are hidden with an explanation.</p>
+          <p class="eyebrow" data-i18n="analytics.chartsEyebrow">Visualizations</p>
+          <h2 data-i18n="analytics.chartsTitle">Charts and patterns</h2>
+          <p data-i18n="analytics.chartsDesc">Charts use the dark green palette, labeled axes, readable tooltips, and no 3D effects. Charts that cannot be built from available columns are hidden with an explanation.</p>
         </div>
         <div class="chart-grid" id="chart-grid">
-          <article class="chart-card wide" id="card-trend"><h3>Revenue trend by month</h3><p class="chart-meta">Monthly revenue with a 3-month moving average.</p><div class="chart-wrap"><canvas id="chart-trend" aria-label="Line chart showing monthly revenue and moving average" role="img"></canvas></div><details class="chart-fallback"><summary>Read the data as a table</summary><div id="fallback-trend"></div></details></article>
-          <article class="chart-card" id="card-category"><h3>Revenue by category</h3><p class="chart-meta">Total revenue grouped by product category.</p><div class="chart-wrap"><canvas id="chart-category" aria-label="Bar chart showing revenue by category" role="img"></canvas></div><details class="chart-fallback"><summary>Read the data as a table</summary><div id="fallback-category"></div></details></article>
-          <article class="chart-card" id="card-pareto"><h3>Top 10 products with Pareto line</h3><p class="chart-meta">Revenue bars and cumulative share of total revenue.</p><div class="chart-wrap"><canvas id="chart-pareto" aria-label="Pareto chart showing top products and cumulative revenue share" role="img"></canvas></div><details class="chart-fallback"><summary>Read the data as a table</summary><div id="fallback-pareto"></div></details></article>
-          <article class="chart-card" id="card-region"><h3>Revenue by region</h3><p class="chart-meta">Regional revenue comparison.</p><div class="chart-wrap"><canvas id="chart-region" aria-label="Horizontal bar chart showing revenue by region" role="img"></canvas></div><details class="chart-fallback"><summary>Read the data as a table</summary><div id="fallback-region"></div></details></article>
-          <article class="chart-card" id="card-channel"><h3>Sales by channel</h3><p class="chart-meta">Revenue share by sales channel.</p><div class="chart-wrap"><canvas id="chart-channel" aria-label="Doughnut chart showing sales by channel" role="img"></canvas></div><details class="chart-fallback"><summary>Read the data as a table</summary><div id="fallback-channel"></div></details></article>
-          <article class="chart-card" id="card-margin"><h3>Profit margin by category</h3><p class="chart-meta">Margin percentage; lower-margin categories are highlighted with the sand accent.</p><div class="chart-wrap"><canvas id="chart-margin" aria-label="Bar chart showing profit margin by category" role="img"></canvas></div><details class="chart-fallback"><summary>Read the data as a table</summary><div id="fallback-margin"></div></details></article>
-          <article class="chart-card wide" id="card-heatmap"><h3>Month-by-category revenue heatmap</h3><p class="chart-meta">Revenue intensity across recent months and categories. The table itself is the data alternative; darker green means higher revenue.</p><div id="chart-heatmap" class="chart-wrap" style="min-height:0;height:auto"></div></article>
+          <article class="chart-card wide" id="card-trend"><h3 data-i18n="analytics.chartTrend">Revenue trend by month</h3><p class="chart-meta" data-i18n="analytics.chartTrendMeta">Monthly revenue with a 3-month moving average.</p><div class="chart-wrap"><canvas id="chart-trend" aria-label="Line chart showing monthly revenue and moving average" role="img"></canvas></div><details class="chart-fallback"><summary data-i18n="analytics.readAsTable">Read the data as a table</summary><div id="fallback-trend"></div></details></article>
+          <article class="chart-card" id="card-category"><h3 data-i18n="analytics.chartCategory">Revenue by category</h3><p class="chart-meta" data-i18n="analytics.chartCategoryMeta">Total revenue grouped by product category.</p><div class="chart-wrap"><canvas id="chart-category" aria-label="Bar chart showing revenue by category" role="img"></canvas></div><details class="chart-fallback"><summary>Read the data as a table</summary><div id="fallback-category"></div></details></article>
+          <article class="chart-card" id="card-pareto"><h3 data-i18n="analytics.chartPareto">Top 10 products with Pareto line</h3><p class="chart-meta" data-i18n="analytics.chartParetoMeta">Revenue bars and cumulative share of total revenue.</p><div class="chart-wrap"><canvas id="chart-pareto" aria-label="Pareto chart showing top products and cumulative revenue share" role="img"></canvas></div><details class="chart-fallback"><summary>Read the data as a table</summary><div id="fallback-pareto"></div></details></article>
+          <article class="chart-card" id="card-region"><h3 data-i18n="analytics.chartRegion">Revenue by region</h3><p class="chart-meta" data-i18n="analytics.chartRegionMeta">Regional revenue comparison.</p><div class="chart-wrap"><canvas id="chart-region" aria-label="Horizontal bar chart showing revenue by region" role="img"></canvas></div><details class="chart-fallback"><summary>Read the data as a table</summary><div id="fallback-region"></div></details></article>
+          <article class="chart-card" id="card-channel"><h3 data-i18n="analytics.chartChannel">Sales by channel</h3><p class="chart-meta" data-i18n="analytics.chartChannelMeta">Revenue share by sales channel.</p><div class="chart-wrap"><canvas id="chart-channel" aria-label="Doughnut chart showing sales by channel" role="img"></canvas></div><details class="chart-fallback"><summary>Read the data as a table</summary><div id="fallback-channel"></div></details></article>
+          <article class="chart-card" id="card-margin"><h3 data-i18n="analytics.chartMargin">Profit margin by category</h3><p class="chart-meta" data-i18n="analytics.chartMarginMeta">Margin percentage; lower-margin categories are highlighted with the sand accent.</p><div class="chart-wrap"><canvas id="chart-margin" aria-label="Bar chart showing profit margin by category" role="img"></canvas></div><details class="chart-fallback"><summary>Read the data as a table</summary><div id="fallback-margin"></div></details></article>
+          <article class="chart-card wide" id="card-heatmap"><h3 data-i18n="analytics.chartHeatmap">Month-by-category revenue heatmap</h3><p class="chart-meta" data-i18n="analytics.chartHeatmapMeta">Revenue intensity across recent months and categories. The table itself is the data alternative; darker green means higher revenue.</p><div id="chart-heatmap" class="chart-wrap" style="min-height:0;height:auto"></div></article>
         </div>
       </div>
     </section>
@@ -167,46 +175,46 @@
     <section class="section section-soft" id="table-section">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Records</p>
-          <h2>Dynamic data table</h2>
-          <p>Sort columns, search text, filter records, review totals, and export the filtered result as CSV.</p>
+          <p class="eyebrow" data-i18n="analytics.recordsEyebrow">Records</p>
+          <h2 data-i18n="analytics.recordsTitle">Dynamic data table</h2>
+          <p data-i18n="analytics.recordsDesc">Sort columns, search text, filter records, review totals, and export the filtered result as CSV.</p>
         </div>
-        <div class="panel"><div class="panel-body" id="table-container"><p class="text-muted mb-0">Load a dataset to view records.</p></div></div>
+        <div class="panel"><div class="panel-body" id="table-container"><p class="text-muted mb-0" data-i18n="analytics.recordsPrompt">Load a dataset to view records.</p></div></div>
       </div>
     </section>
 
     <section class="section" id="findings-section">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Automatic findings</p>
-          <h2>Plain-language insights</h2>
-          <p>Findings are generated from the loaded dataset by code. Each insight includes the number behind it.</p>
+          <p class="eyebrow" data-i18n="analytics.findingsEyebrow">Automatic findings</p>
+          <h2 data-i18n="analytics.findingsTitle">Plain-language insights</h2>
+          <p data-i18n="analytics.findingsDesc">Findings are generated from the loaded dataset by code. Each insight includes the number behind it.</p>
         </div>
-        <div class="panel"><div class="panel-body"><ul class="findings-list" id="findings-list"><li class="text-muted">Load a dataset to generate findings.</li></ul></div></div>
+        <div class="panel"><div class="panel-body"><ul class="findings-list" id="findings-list"><li class="text-muted" data-i18n="analytics.findingsPrompt">Load a dataset to generate findings.</li></ul></div></div>
       </div>
     </section>
 
     <section class="section section-soft" id="agent-section">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Data agent</p>
-          <h2>Ask questions about the loaded data</h2>
-          <p>The agent computes answers from the loaded dataset with real code. It does not invent figures. In local mode, all answers are generated in your browser.</p>
+          <p class="eyebrow" data-i18n="analytics.agentEyebrow">Data agent</p>
+          <h2 data-i18n="analytics.agentTitle">Ask questions about the loaded data</h2>
+          <p data-i18n="analytics.agentDesc">The agent computes answers from the loaded dataset with real code. It does not invent figures. In local mode, all answers are generated in your browser.</p>
         </div>
         <div class="agent-panel" id="data-agent">
           <div class="chat-log" id="agent-log" aria-live="polite"></div>
           <div class="chat-suggestions" id="agent-suggestions">
-            <button type="button" class="chip" data-question="Which region grew fastest?">Which region grew fastest?</button>
-            <button type="button" class="chip" data-question="Show top 5 products by profit">Top 5 products by profit</button>
-            <button type="button" class="chip" data-question="What is the total revenue?">Total revenue</button>
-            <button type="button" class="chip" data-question="Which month was strongest?">Strongest month</button>
-            <button type="button" class="chip" data-question="Show profit margin by category">Margin by category</button>
-            <button type="button" class="chip" data-question="Are there any anomalies?">Any anomalies?</button>
+            <button type="button" class="chip" data-question="Which region grew fastest?" data-i18n-question="chat.qFastestRegion" data-i18n="analytics.suggestionRegion">Which region grew fastest?</button>
+            <button type="button" class="chip" data-question="Show top 5 products by profit" data-i18n-question="analytics.suggestionProfit" data-i18n="analytics.suggestionProfit">Top 5 products by profit</button>
+            <button type="button" class="chip" data-question="What is the total revenue?" data-i18n-question="analytics.suggestionRevenue" data-i18n="analytics.suggestionRevenue">Total revenue</button>
+            <button type="button" class="chip" data-question="Which month was strongest?" data-i18n-question="analytics.suggestionMonth" data-i18n="analytics.suggestionMonth">Strongest month</button>
+            <button type="button" class="chip" data-question="Show profit margin by category" data-i18n-question="analytics.suggestionMargin" data-i18n="analytics.suggestionMargin">Margin by category</button>
+            <button type="button" class="chip" data-question="Are there any anomalies?" data-i18n-question="analytics.suggestionAnomaly" data-i18n="analytics.suggestionAnomaly">Any anomalies?</button>
           </div>
           <form class="chat-compose" id="agent-form">
-            <label class="sr-only" for="agent-input">Ask a data question</label>
-            <input id="agent-input" type="text" autocomplete="off" placeholder="Ask about sales..." maxlength="100">
-            <button class="btn btn-primary btn-sm" type="submit">Ask</button>
+            <label class="sr-only" for="agent-input" data-i18n="analytics.agentInputLabel">Ask a data question</label>
+            <input id="agent-input" type="text" autocomplete="off" placeholder="Ask about sales..." maxlength="100" data-i18n-attr="placeholder:analytics.agentPlaceholder">
+            <button class="btn btn-primary btn-sm" type="submit" data-i18n="common.ask">Ask</button>
           </form>
         </div>
       </div>
@@ -215,31 +223,32 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Authors: Yrysbek Sanzhar and Акылбаев Карим · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
-      <p class="footer-meta">Analytics calculations run locally in the browser. Demo figures are based on the bundled synthetic dataset unless you upload another CSV.</p>
+      <p data-i18n="footer.credit">Authors: Yrysbek Sanzhar and Акылбаев Карим · Discipline: Information and Communication Technologies (ICT) · Narxoz University, School of Digital Technologies · Educational program: Digital Engineering · © 2026.</p>
+      <p class="rate-line" id="rate-line" hidden></p>
+      <p class="footer-meta" data-i18n="footer.metaAnalytics">Analytics calculations run locally in the browser. Demo figures are based on the bundled synthetic dataset unless you upload another CSV.</p>
     </div>
   </footer>
 
-  <button class="chat-fab" id="chat-fab" type="button" aria-label="Open chat bot" aria-expanded="false" aria-controls="chat-widget">
+  <button class="chat-fab" id="chat-fab" type="button" aria-label="Open chat bot" aria-expanded="false" aria-controls="chat-widget" data-i18n-attr="aria-label:chat.open">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
   </button>
-  <section class="chat-widget" id="chat-widget" aria-hidden="true" aria-label="Chat bot">
+  <section class="chat-widget" id="chat-widget" aria-hidden="true" aria-label="Chat bot" data-i18n-attr="aria-label:chat.title">
     <div class="chat-widget-header">
-      <div><h2>Chat bot</h2><p>Sales analyst mode</p></div>
-      <button class="chat-close" id="chat-close" type="button" aria-label="Close chat bot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div><h2 data-i18n="chat.title">Chat bot</h2><p data-i18n="chat.mode">Sales analyst mode</p></div>
+      <button class="chat-close" id="chat-close" type="button" aria-label="Close chat bot" data-i18n-attr="aria-label:chat.close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="chat-log" id="chat-log" aria-live="polite">
-      <div class="chat-msg bot"><div>I analyze sales data from this site. Ask about revenue, products, trends, or charts.</div><div class="meta">Sales analyst mode</div></div>
+      <div class="chat-msg bot"><div class="chat-msg-body" data-i18n="chat.greeting">I analyze sales data from this site. Ask about revenue, products, trends, or charts.</div><div class="meta" data-i18n="chat.mode">Sales analyst mode</div></div>
     </div>
     <div class="chat-suggestions" id="chat-suggestions">
-      <button type="button" class="chip" data-question="How does the analytics tool work?">How it works</button>
+      <button type="button" class="chip" data-question="How does the analytics tool work?" data-i18n-question="chat.qHow" data-i18n="chat.suggHow">How it works</button>
       <button type="button" class="chip" data-question="Which region grew fastest?">Fastest-growing region</button>
-      <button type="button" class="chip" data-question="Is my CSV uploaded to a server?">Privacy</button>
+      <button type="button" class="chip" data-question="Is my CSV uploaded to a server?" data-i18n-question="chat.qPrivacy" data-i18n="chat.suggPrivacy">Privacy</button>
     </div>
     <form class="chat-compose" id="chat-form">
-      <label class="sr-only" for="chat-input">Ask a question</label>
-      <input id="chat-input" type="text" autocomplete="off" placeholder="Ask about sales..." maxlength="100">
-      <button class="btn btn-primary btn-sm" type="submit">Send</button>
+      <label class="sr-only" for="chat-input" data-i18n="chat.inputLabel">Ask a question</label>
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Ask about sales..." maxlength="100" data-i18n-attr="placeholder:chat.placeholder">
+      <button class="btn btn-primary btn-sm" type="submit" data-i18n="common.send">Send</button>
     </form>
   </section>
 

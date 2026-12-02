@@ -8,7 +8,7 @@ const DB_VERSION = 1;
 const STORE_NAME = "datasets";
 const RECORD_KEY = "current";
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 export const STORAGE_ERROR_MESSAGE = "Could not save the file in this browser. The analysis works for this session only.";
 
 function openDatabase() {
@@ -86,7 +86,11 @@ function isValidRecord(record) {
     && Number.isFinite(Number(record.rowCount));
 }
 
-export async function saveDataset({ fileName, savedAt, rowCount, csvText, mapping, filters }) {
+function normalizeFileCurrency(cur) {
+  return cur === "KZT" || cur === "USD" ? cur : "USD";
+}
+
+export async function saveDataset({ fileName, savedAt, rowCount, csvText, mapping, filters, fileCurrency }) {
   try {
     const record = {
       schemaVersion: SCHEMA_VERSION,
@@ -95,7 +99,8 @@ export async function saveDataset({ fileName, savedAt, rowCount, csvText, mappin
       rowCount: Number(rowCount) || 0,
       csvText: String(csvText || ""),
       mapping: { ...(mapping || {}) },
-      filters: normalizeFilters(filters)
+      filters: normalizeFilters(filters),
+      fileCurrency: normalizeFileCurrency(fileCurrency)
     };
     if (!record.csvText) throw new Error("No CSV text to save");
     await runStore("readwrite", (store) => store.put(record, RECORD_KEY));
