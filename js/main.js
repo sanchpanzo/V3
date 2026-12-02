@@ -127,7 +127,7 @@ function updateRateLine() {
   const cur = getDisplayCurrency();
   const meta = getRateMeta();
   const shouldShow = cur !== "USD" || meta.status === "no-cache" || meta.stale;
-  if (!shouldShow) { line.hidden = true; line.innerHTML = ""; return; }
+  if (!shouldShow) { line.hidden = true; line.textContent = ""; return; }
 
   const locale = getLang() === "ru" ? "ru-RU" : "en-US";
   const rateFmt = meta.rate > 0 ? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(meta.rate) : "";
@@ -139,13 +139,14 @@ function updateRateLine() {
     text = escapeHtml(t("currency.rateUnavailable"));
   } else if (cur !== "USD" && rateFmt) {
     text = `USD → ${escapeHtml(cur)}: 1 USD = ${escapeHtml(rateFmt)} ${escapeHtml(cur)}`;
-    if (date) text += ` · ${escapeHtml(t("currency.updatedOn", { date }))}`;
-    if (meta.stale) text += ` · ${escapeHtml(t("currency.rateStaleShort"))}`;
+    if (date) text += ` (${escapeHtml(t("currency.updatedOn", { date }))})`;
+    if (meta.stale) text += ` — ${escapeHtml(t("currency.rateStaleShort"))}`;
   } else if (meta.stale) {
     text = escapeHtml(t("currency.rateStale", { date }));
   }
 
-  line.innerHTML = text ? `${text} · ${attr}` : "";
+  if (text) text += ` · ${attr}`;
+  line.innerHTML = text;
   line.hidden = !text;
 }
 
